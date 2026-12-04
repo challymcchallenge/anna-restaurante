@@ -1381,7 +1381,7 @@ export interface Setting {
        */
       active?: boolean | null;
       /**
-       * Cel mult 5. Obligatoriu când subiectul e activ.
+       * Cel mult 8. Obligatoriu când subiectul e activ. Fiecare adresă (și fiecare copie) consumă un email din planul Resend.
        */
       recipients?: string[] | null;
       /**
@@ -1399,7 +1399,7 @@ export interface Setting {
        */
       active?: boolean | null;
       /**
-       * Cel mult 5. Obligatoriu când subiectul e activ.
+       * Cel mult 8. Obligatoriu când subiectul e activ. Fiecare adresă (și fiecare copie) consumă un email din planul Resend.
        */
       recipients?: string[] | null;
       /**
@@ -1417,7 +1417,7 @@ export interface Setting {
        */
       active?: boolean | null;
       /**
-       * Cel mult 5. Obligatoriu când subiectul e activ.
+       * Cel mult 8. Obligatoriu când subiectul e activ. Fiecare adresă (și fiecare copie) consumă un email din planul Resend.
        */
       recipients?: string[] | null;
       /**
@@ -1435,7 +1435,7 @@ export interface Setting {
        */
       active?: boolean | null;
       /**
-       * Cel mult 5. Obligatoriu când subiectul e activ.
+       * Cel mult 8. Obligatoriu când subiectul e activ. Fiecare adresă (și fiecare copie) consumă un email din planul Resend.
        */
       recipients?: string[] | null;
       /**
@@ -1453,7 +1453,7 @@ export interface Setting {
        */
       active?: boolean | null;
       /**
-       * Cel mult 5. Obligatoriu când subiectul e activ.
+       * Cel mult 8. Obligatoriu când subiectul e activ. Fiecare adresă (și fiecare copie) consumă un email din planul Resend.
        */
       recipients?: string[] | null;
       /**

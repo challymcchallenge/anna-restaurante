@@ -109,7 +109,7 @@ Proba trimite emailuri reale către echipă: Alin anunță destinatarii sau, pe 
 
 ## Pas 8 · G17-4: bugetul de emailuri
 
-Fiecare cerere consumă 7 emailuri (5 destinatari + 2 copii). Planul gratuit Resend: 100 pe zi, 3.000 pe lună → ~14 cereri pe zi, ~430 pe lună. Urmărire: https://resend.com/settings/usage. Variante: (a) rămâne așa și urmărim; (b) planul Pro Resend (preț neverificat azi); (c) o singură adresă de grup pe serverul hotelului (de exemplu `site@hotelanna.ro`), 1 email pe cerere.
+Fiecare cerere consumă 1 email pe adresă: 7 (5 destinatari + 2 copii) azi, 8 după ce Alin adaugă `rezervari@hotelanna.ro` (D-88: până la 8 destinatari). Planul gratuit Resend: 100 pe zi, 3.000 pe lună → ~14 cereri pe zi azi, ~12 cu 8 adrese; ~430, respectiv ~375 pe lună. Urmărire: https://resend.com/settings/usage. Variante: (a) rămâne așa și urmărim; (b) planul Pro Resend (preț neverificat azi); (c) o singură adresă de grup pe serverul hotelului (de exemplu `site@hotelanna.ro`), 1 email pe cerere.
 
 ## După acești pași
 
