@@ -21,19 +21,19 @@
 |---|---|---|---|
 | B1 | **`CRON_SECRET`** în Vercel (Production, Sensitive): pornește ștergerea zilnică a cererilor mai vechi de 12 luni | Alin | **gata** (25.11.2026; verificat: adresa răspunde 401 fără cod, înainte 404) |
 | B2 | **Curățenia importului (D-75):** `MEDIA_IMPORT_TOKEN` șters din Vercel (adresa răspunde apoi 404), secretul „Cod import galerie Trattoria” șters din mediul ANNA-Restaurante, folderul Drive pe „Restricted” | Alin | amânat la cererea lui Alin |
-| B3 | **Resend:** domeniul de trimitere verificat în DNS, `RESEND_API_KEY`, `EMAIL_FROM`; emailurile pentru toate formularele (ADR-009); fotografia bonului la sesizări ca atașament (G6-3) | Alin (DNS, cheie) + Claude (cod) | sesiunea 2 |
-| B4 | **Un email real primit** la `rezervari@hotelanna.ro` și la fiecare destinatar (D-51); planul gratuit Resend: 100 de emailuri pe zi, fiecare copie se numără | Claude + Alin | sesiunea 2 |
+| B3 | **Resend:** domeniul de trimitere verificat în DNS, `RESEND_API_KEY`, `EMAIL_FROM`; emailurile pentru toate formularele (ADR-009); fotografia bonului la sesizări ca atașament (G6-3) | Alin (DNS, cheie) + Claude (cod) | **codul gata (D-86, 04.12.2026)**; rămân: domeniul `davittoria.ro` în Resend + DNS (G17-2), cheia și `EMAIL_FROM` în Vercel (G17-3), republicare |
+| B4 | **Un email real primit** la `rezervari@hotelanna.ro` și la fiecare destinatar (D-51); planul gratuit Resend: 100 de emailuri pe zi, fiecare copie se numără (G17-4: ~14 cereri pe zi) | Claude + Alin | după B3 |
 
 ## C. Ziua lansării (domeniul)
 
 | # | Ce | Cine |
 |---|---|---|
-| C1 | Domeniul `davittoria.ro` (și `www`) adăugat în proiectul Vercel; DNS mutat de pe vechiul hosting; `davittoria.ro` → 308 → `www.davittoria.ro` (adresa canonică e `www`, G16-1, GO de la Alin pe 04.12.2026). **04.12.2026:** domeniile și redirecționarea sunt în Vercel (Alin); DNS-ul încă nu e mutat (Vercel: „misconfigured”) | Alin + Claude |
+| C1 | Domeniul `davittoria.ro` (și `www`) adăugat în proiectul Vercel; DNS mutat de pe vechiul hosting; `davittoria.ro` → 308 → `www.davittoria.ro` (adresa canonică e `www`, G16-1, GO de la Alin pe 04.12.2026). **Gata (04.12.2026, D-86):** DNS-ul e pe serverele Vercel (ns1/ns2.vercel-dns.com), `www.davittoria.ro` răspunde 200 cu site-ul nou, `davittoria.ro` 308 → `www`. **Atenție:** zona DNS nu are MX/SPF: căsuțele `@davittoria.ro`, dacă existau, nu mai primesc mesaje (G17-1) | Alin + Claude |
 | C2 | Panou → Restaurante → Trattoria → „Adrese pe care se servește site-ul”: `davittoria.ro`, `www.davittoria.ro`. **Gata (D-83, 04.12.2026)**, plus `*.vercel.app` pentru adresele Vercel ale proiectului | Claude |
-| C3 | **`ALLOW_INDEXING=true`** în Vercel (Production), apoi republicare. Verificat: fără `noindex` pe domeniu, `robots.txt` cu `Allow` și `Sitemap`, adresa `*.vercel.app` rămâne neindexată | Alin + Claude |
-| C4 | **Redirecționările** de pe adresele vechi, probate pe domeniu (16 adrese, `docs/f5/2026_11_25_Trattoria_Adrese_vechi.md`) | Claude |
+| C3 | **`ALLOW_INDEXING=true`** în Vercel (Production), apoi republicare. Verificat: fără `noindex` pe domeniu, `robots.txt` cu `Allow` și `Sitemap`, adresa `*.vercel.app` rămâne neindexată. **04.12.2026:** încă `noindex` pe domeniu (`robots.txt`: `Disallow: /`); momentul îl decide Alin (G17-5) | Alin + Claude |
+| C4 | **Redirecționările** de pe adresele vechi, probate pe domeniu (16 adrese, `docs/f5/2026_11_25_Trattoria_Adrese_vechi.md`). **Gata (04.12.2026, D-86):** 13 din 13 adrese redirecționate ajung la destinație pe `www.davittoria.ro` (menu-ul extern într-un salt, celelalte în două: Next scoate „/” de la final, apoi redirecționarea); cele 3 păstrate răspund 200 | Claude |
 | C5 | **ialoc pe domeniul final:** fereastra, rezervarea cu data serii; domeniul permis în configurarea widgetului (https://v2.ialoc.ro/widget-setup/4385), dacă ialoc o cere | Claude + Alin |
-| C6 | **Lighthouse mobil pe domeniu:** `/`, `/en`, `/zh` (G11-3); ținte ≥ 85 / ≥ 95 | Claude |
+| C6 | **Lighthouse mobil pe domeniu:** `/`, `/en`, `/zh` (G11-3); ținte ≥ 85 / ≥ 95. **04.12.2026 (D-86), mediane din 5:** Acasă **83** (77–89; sub țintă cu 2; pe adresa Vercel era 86), `/en` **88**, `/zh` **86** (atinsă); accesibilitate 100, CLS 0. Acasă se re-măsoară la lansare | Claude |
 | C7 | Toate formularele probate cap-coadă, cu emailul primit | Claude + Alin |
 | C8 | **Google:** Rich Results Test pe `/` (Restaurant) și `/petreceri` (Event); Search Console cu domeniul și sitemap-ul `https://www.davittoria.ro/sitemap.xml` (canonic `www`, G16-1); Google Business Profile cu adresa site-ului | Alin + Claude |
 | C9 | **Statistici (D-79):** Google Analytics cu banner, eticheta `GT-NCLXCCBJ` a site-ului vechi; pornește singur pe domeniu. De verificat pe domeniu: 0 cereri către Google înainte de „Accept”, apoi pagina vizualizată în Google Analytics (Rapoarte → În timp real) și numele cookie-ului `_ga_<ID>` trecut în politica de cookies | Claude + Alin |

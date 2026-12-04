@@ -251,6 +251,18 @@ export const Submissions: CollectionConfig = {
         { name: 'emailError', label: 'Eroare la trimitere', type: 'text', admin: { readOnly: true } },
       ],
     },
+    // F5, sesiunea 2 (G6-3): fotografia bonului pleacă doar ca atașament în email; aici rămâne numele.
+    {
+      name: 'attachmentName',
+      label: 'Fotografia bonului',
+      type: 'text',
+      access: submittedData,
+      admin: {
+        readOnly: true,
+        condition: (d) => d?.subject === 'complaint',
+        description: 'Atașată emailului către destinatarii sesizării; nu se păstrează pe server (G6-3).',
+      },
+    },
   ],
 }
 

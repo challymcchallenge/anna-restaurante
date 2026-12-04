@@ -82,6 +82,8 @@ export const fr: Dict = {
     visitDate: 'Choisissez la date de votre visite, au plus tard aujourd’hui.',
     reason: 'Choisissez le motif de votre réclamation.',
     description: 'Dites-nous brièvement ce qui s’est passé.',
+    receiptType: 'La photo du ticket doit être une image (JPG, PNG ou HEIC).',
+    receiptSize: 'La photo du ticket est trop lourde : 4 Mo maximum.',
     tooLong: (max: number) => `${max} caractères maximum.`,
     unavailable: 'Le formulaire n’est pas disponible pour le moment.',
     failed: 'La demande n’a pas pu être envoyée. Réessayez ou appelez-nous.',

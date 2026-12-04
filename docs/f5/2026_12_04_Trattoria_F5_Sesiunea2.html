@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trattoria F5 sesiunea 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Belleza&family=Hanken+Grotesk:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Hârtie și bronz, ca site-ul; o coloană de citit, navigare lipită sus, diagrama fluxului ca blocuri legate. */
+  --paper: #f6f1e8; --card: #fffdf8; --ink: #2a2420; --ink-2: #6f6256; --bronze: #8a6a3c; --line: #e3d9c8;
+  --ok: #2f7a4a; --warn: #a3661a; --bad: #a53a2e; --soft: #efe6d6;
+  --font-display: 'Belleza', Georgia, 'Times New Roman', serif; --font-text: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --paper: #1c1916; --card: #26211c; --ink: #efe7da; --ink-2: #b7aa98; --bronze: #d2b07a; --line: #3a322a; --ok: #7fc795; --warn: #e0a85a; --bad: #e8857a; --soft: #2f2822; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --paper: #1c1916; --card: #26211c; --ink: #efe7da; --ink-2: #b7aa98; --bronze: #d2b07a; --line: #3a322a; --ok: #7fc795; --warn: #e0a85a; --bad: #e8857a; --soft: #2f2822; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--paper); color: var(--ink); font: 400 17px/1.55 var(--font-text); }
+a { color: var(--bronze); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--bronze); outline-offset: 2px; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+header.top { padding: 40px 0 24px; border-bottom: 1px solid var(--line); }
+.eyebrow { margin: 0 0 6px; color: var(--ink-2); font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
+h1 { margin: 0 0 10px; font: 400 clamp(32px, 5vw, 48px)/1.1 var(--font-display); text-wrap: balance; }
+h2 { margin: 48px 0 16px; font: 400 30px/1.15 var(--font-display); text-wrap: balance; }
+h3 { margin: 28px 0 10px; font: 600 18px/1.3 var(--font-text); }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0; padding: 0; list-style: none; color: var(--ink-2); font-size: 15px; }
+nav.toc { position: sticky; top: 0; z-index: 2; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+nav.toc ol { display: flex; gap: 4px; overflow-x: auto; margin: 0; padding: 10px 0; list-style: none; scrollbar-width: thin; }
+nav.toc a { display: inline-block; padding: 6px 12px; border-radius: 999px; color: var(--ink); text-decoration: none; white-space: nowrap; font-size: 15px; }
+nav.toc a:hover, nav.toc a:focus-visible { background: var(--soft); }
+.lead { font-size: 19px; }
+.cards { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin: 20px 0 0; }
+.card { padding: 16px 18px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+.card b { display: block; font: 400 34px/1.1 var(--font-display); font-variant-numeric: tabular-nums; }
+.card span { color: var(--ink-2); font-size: 15px; }
+.pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; vertical-align: middle; }
+.pill.ok { background: color-mix(in srgb, var(--ok) 16%, transparent); color: var(--ok); }
+.pill.warn { background: color-mix(in srgb, var(--warn) 18%, transparent); color: var(--warn); }
+.pill.bad { background: color-mix(in srgb, var(--bad) 16%, transparent); color: var(--bad); }
+table { width: 100%; border-collapse: collapse; font-size: 15.5px; }
+.table { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+th { color: var(--ink-2); font-weight: 600; font-size: 14px; }
+tr:last-child td { border-bottom: 0; }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+code { padding: 1px 6px; border-radius: 5px; background: var(--soft); font-size: .92em; }
+/* Diagrama fluxului: blocuri și săgeți, derulabilă pe telefon */
+.flow { display: flex; align-items: stretch; gap: 10px; overflow-x: auto; padding: 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); scroll-snap-type: x proximity; }
+.node { flex: 0 0 auto; min-width: 150px; max-width: 200px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); scroll-snap-align: start; }
+.node b { display: block; font-weight: 700; }
+.node small { color: var(--ink-2); font-size: 13px; line-height: 1.4; }
+.node.accent { border-color: var(--bronze); box-shadow: inset 4px 0 0 var(--bronze); }
+.arrow { flex: 0 0 auto; align-self: center; color: var(--bronze); font-size: 22px; }
+.arrow small { display: block; color: var(--ink-2); font-size: 12px; text-align: center; }
+.branch { display: grid; gap: 8px; }
+ol.steps { padding-left: 22px; } ol.steps li { margin: 10px 0; }
+.note { padding: 14px 16px; border-left: 4px solid var(--warn); background: var(--card); border-radius: 0 10px 10px 0; }
+footer.credits { margin: 64px 0 40px; padding-top: 24px; border-top: 1px solid var(--line); text-align: center; color: var(--ink-2); font-size: 14px; line-height: 1.7; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+@media (max-width: 480px) { body { font-size: 16px; } h2 { margin-top: 36px; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <p class="eyebrow">Trattoria da Vittoria · F5 · sesiunea 2, partea 1 · 04.12.2026 · D-86</p>
+  <h1>Emailurile cererilor, fotografia bonului și domeniul live</h1>
+  <ul class="meta"><li>Cod: ramura <code>biztech/determined-planck-noqy8w</code></li><li>Teste 186/186</li><li>Întrebări noi: G17-1 … G17-6</li></ul>
+</div></header>
+<nav class="toc" aria-label="Cuprins"><div class="wrap"><ol>
+  <li><a href="#concluzia">Concluzia</a></li><li><a href="#flux">Fluxul emailului</a></li><li><a href="#facut">Ce s-a făcut</a></li>
+  <li><a href="#domeniu">Pe domeniu</a></li><li><a href="#lighthouse">Lighthouse</a></li><li><a href="#g17">De decis (G17)</a></li><li><a href="#pasi">Pașii lui Alin</a></li><li><a href="#fisiere">Fișiere</a></li>
+</ol></div></nav>
+
+<main class="wrap">
+<section id="concluzia">
+  <h2>Concluzia</h2>
+  <p class="lead">Emailurile cererilor sunt în cod și verificate cap-coadă pe build-ul local: fiecare cerere salvată pleacă la destinatarii din panou, cu copia, iar „Răspunde” duce la vizitator. Fotografia bonului la sesizări merge ca atașament, fără păstrare pe server. Domeniul <code>www.davittoria.ro</code> servește deja site-ul nou, încă neindexat. Emailurile reale pornesc după cei trei pași ai lui Alin: domeniul în Resend, cheia și adresa de expediere în Vercel.</p>
+  <div class="cards">
+    <div class="card"><b>186 / 186</b><span>teste trecute (39 de fișiere, 11 noi); tsc 0, lint 0 erori, build OK</span></div>
+    <div class="card"><b>13 / 13</b><span>adrese vechi redirecționate corect pe domeniu (C4)</span></div>
+    <div class="card"><b>10,3 → 0,6 MB</b><span>fotografia bonului, micșorată în browser înainte de trimitere</span></div>
+    <div class="card"><b>83 · 88 · 86</b><span>Lighthouse mobil pe domeniu, mediane: Acasă · /en · /zh</span></div>
+  </div>
+  <div class="note" style="margin-top:18px"><b>De știut acum (G17-1):</b> zona DNS a domeniului, acum pe Vercel, are doar înregistrările Vercel: fără MX și SPF. Dacă <code>@davittoria.ro</code> avea căsuțe de email pe vechiul hosting, ele nu mai primesc mesaje din ziua mutării.</div>
+</section>
+
+<section id="flux">
+  <h2>Fluxul emailului (ADR-009)</h2>
+  <div class="flow" role="img" aria-label="Vizitatorul trimite formularul; cererea se salvează în Cereri primite; emailul pleacă prin Resend la destinatari și copie; Răspunde duce la vizitator; la sesizări, fotografia bonului e atașată.">
+    <div class="node"><b>Vizitator</b><small>Contact (4 subiecte) sau Sesizări. La sesizări, opțional, fotografia bonului.</small></div>
+    <div class="arrow">→<small>validare, capcană anti-spam</small></div>
+    <div class="node accent"><b>Cereri primite</b><small>Se salvează întâi, mereu. Starea emailului se notează pe cerere.</small></div>
+    <div class="arrow">→<small>adaptorul Resend</small></div>
+    <div class="node"><b>Email către personal</b><small>Subiect „[Subiect] de pe site-ul [Restaurant]”. Corp în română, cu linkul din panou.</small></div>
+    <div class="arrow">→</div>
+    <div class="branch">
+      <div class="node"><b>Destinatari</b><small>cei din Setări → Cereri și emailuri (cel mult 5)</small></div>
+      <div class="node"><b>Copie</b><small>cel mult 5 (D-51)</small></div>
+      <div class="node"><b>„Răspunde”</b><small>ajunge la vizitator</small></div>
+    </div>
+  </div>
+  <p>Fără cheie (local, previzualizări), emailul se scrie în jurnal și cererea rămâne cu „Eroare la trimitere: RESEND_API_KEY lipsește”. Nimic nu se marchează trimis pe nedrept. Vizitatorul primește confirmarea oricum („Te sunăm noi”, D-50).</p>
+</section>
+
+<section id="facut">
+  <h2>Ce s-a făcut</h2>
+  <div class="table"><table>
+    <thead><tr><th>#</th><th>Ce</th><th>Cum se vede</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><b>Emailul cererii</b></td><td>Subiect, nume, telefon (apelabil), email, detaliile cu numele din panou (salon, tip de cameră, motiv cu explicația), mesajul, momentul acordului, linkul cererii din panou, adresa site-ului. Text și HTML.</td></tr>
+      <tr><td>2</td><td><b>Starea pe cerere</b></td><td>„Email trimis” la succes; „Eroare la trimitere” cu mesajul Resend la eroare. Așteptare cel mult 15 s.</td></tr>
+      <tr><td>3</td><td><b>Fotografia bonului</b> (G6-3)</td><td>Câmp pe <code>/formular-de-reclamatie</code>, 7 limbi. Imagini până la 4 MB (Vercel oprește peste 4,5 MB). Peste 1,5 MB, micșorare în browser la 1600 px JPEG. Doar atașament; în panou, numele și mărimea. Migrația <code>20261204_135451_f5_s2_bon</code>.</td></tr>
+      <tr><td>4</td><td><b>Proba cap-coadă</b></td><td>Playwright pe build-ul local: fotografie 3000 × 4000 px (10,3 MB) → 634 KB în browser → cerere salvată cu data vizitei, motivul, ospătarul, „bon.jpg (0,6 MB)” → email încercat către cei 5 destinatari ai sesizării → confirmare afișată. Cererea de probă ștearsă.</td></tr>
+      <tr><td>5</td><td><b>Teste</b></td><td><code>f5-email</code>: subiectul D-15, destinatarii și copia, „Răspunde”, expeditorul, corpul (scăpat), motivul și atașamentul base64, validarea fotografiei, textele în 7 limbi, câmpul nou, trimis / eroare / fără cheie / fără destinatari.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="domeniu">
+  <h2>Pe domeniu: ce e deja live</h2>
+  <div class="table"><table>
+    <thead><tr><th>Pas</th><th>Rezultat pe <code>www.davittoria.ro</code></th><th>Stare</th></tr></thead>
+    <tbody>
+      <tr><td><b>C1</b> DNS</td><td>Serverele de nume <code>ns1/ns2.vercel-dns.com</code>; <code>www</code> → 200 cu site-ul nou; <code>davittoria.ro</code> → 308 → <code>www</code>.</td><td><span class="pill ok">gata</span></td></tr>
+      <tr><td><b>C3</b> indexare</td><td>Încă <code>noindex</code>; <code>robots.txt</code>: <code>Disallow: /</code>. Momentul îl decide Alin (G17-5).</td><td><span class="pill warn">la Alin</span></td></tr>
+      <tr><td><b>C4</b> adrese vechi</td><td>13/13 redirecționate ajung la destinație (meniul extern într-un salt, celelalte în două: Next scoate „/” de la final); cele 3 păstrate răspund 200.</td><td><span class="pill ok">gata</span></td></tr>
+      <tr><td><b>C5</b> ialoc</td><td>0 cereri către ialoc înainte de clic; la „Rezervă o masă”: 11 cereri, fereastra ialoc deschisă.</td><td><span class="pill ok">gata</span></td></tr>
+      <tr><td><b>C9</b> statistici</td><td>0 cereri către Google înainte de „Accept”; după: <code>gtag.js?id=GT-NCLXCCBJ</code>, <code>collect</code>, cookie-urile <code>_ga</code> și <code>_ga_1VRRZDQYG8</code> (de trecut în politica de cookies).</td><td><span class="pill ok">gata</span></td></tr>
+      <tr><td><b>MX / SPF</b></td><td>Lipsesc din zona Vercel. Căsuțele <code>@davittoria.ro</code>, dacă existau, nu primesc mesaje.</td><td><span class="pill bad">G17-1</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="lighthouse">
+  <h2>Lighthouse mobil pe domeniu (C6)</h2>
+  <p>5 rulări pe pagină, mașina liberă, de pe <code>www.davittoria.ro</code> (cu bannerul de cookies). Ținte: performanță ≥ 85, accesibilitate ≥ 95.</p>
+  <div class="table"><table>
+    <thead><tr><th>Pagina</th><th>Rulări (performanță)</th><th>Mediana</th><th>Accesibilitate</th><th>CLS</th><th>TBT (ms)</th><th>LCP (s)</th><th>Ținta 85</th></tr></thead>
+    <tbody>
+      <tr><td><code>/</code> (română)</td><td class="num">81, 89, 77, 88, 83</td><td class="num"><b>83</b></td><td class="num">100</td><td class="num">0</td><td class="num">155–324</td><td class="num">3,6–4,2</td><td><span class="pill warn">sub țintă cu 2</span></td></tr>
+      <tr><td><code>/en</code></td><td class="num">88, 91, 87, 88, 91</td><td class="num"><b>88</b></td><td class="num">100</td><td class="num">0</td><td class="num">104–216</td><td class="num">3,3–3,8</td><td><span class="pill ok">atinsă</span></td></tr>
+      <tr><td><code>/zh</code></td><td class="num">87, 86, 86, 84, 75</td><td class="num"><b>86</b></td><td class="num">100</td><td class="num">0</td><td class="num">231–621</td><td class="num">3,3–3,5</td><td><span class="pill ok">atinsă (G11-3)</span></td></tr>
+    </tbody>
+  </table></div>
+  <p>Acasă e cu 2 puncte sub țintă (pe adresa Vercel, cu banner, era 86; 2 rulări din 5 au dat 88 și 89); nicio schimbare din această sesiune nu atinge Acasă, iar scorul variază din TBT (155–324 ms) și din LCP-ul copertei (3,6–4,2 s). Se re-măsoară la lansare. <code>/zh</code> atinge ținta (86; la 25.11 era 80, abaterea acceptată în G11-3 nu mai e nevoie). Accesibilitate 100 și CLS 0 peste tot. Măsurat cu bannerul de cookies afișat, fără „Accept”, deci fără Google Analytics.</p>
+</section>
+
+<section id="g17">
+  <h2>De decis (G17)</h2>
+  <div class="table"><table>
+    <thead><tr><th>#</th><th>Ce am găsit</th><th>Propunerea</th></tr></thead>
+    <tbody>
+      <tr><td>G17-1</td><td>Zona DNS n-are MX/SPF; <code>rezervari@davittoria.ro</code> apare în datele vechi.</td><td>Confirmi dacă existau căsuțe; dacă da, înregistrările MX/SPF ale furnizorului intră în Vercel DNS.</td></tr>
+      <tr><td>G17-2</td><td>Domeniul nu e în Resend (contul: <code>biztech.ro</code>, <code>k9friends.ro</code>; 2 din 3 locuri).</td><td><code>davittoria.ro</code>, regiunea Ireland; înregistrările DNS le pun eu cu „go”, sau tu.</td></tr>
+      <tr><td>G17-3</td><td><code>EMAIL_FROM</code></td><td><code>rezervari@davittoria.ro</code> (G14-5), fără căsuță în spate: răspunsurile ajung la vizitator.</td></tr>
+      <tr><td>G17-4</td><td>Planul gratuit: 100 de emailuri pe zi, 3.000 pe lună; 7 destinatari pe cerere = 7 numărate.</td><td>~14 cereri pe zi încap. Urmărim; sau planul Pro (preț neverificat azi); sau o adresă de grup pe serverul hotelului, 1 email pe cerere.</td></tr>
+      <tr><td>G17-5</td><td>Site-ul e pe domeniu, dar <code>noindex</code>.</td><td><code>ALLOW_INDEXING=true</code> când decizi, apoi republicare.</td></tr>
+      <tr><td>G17-6</td><td>Fără email de confirmare către vizitator.</td><td>Rămâne așa (D-50); dacă îl vrei, intră în bugetul G17-4.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="pasi">
+  <h2>Pașii lui Alin, în ordine</h2>
+  <ol class="steps">
+    <li><b>G17-1, acum:</b> căsuțele <code>@davittoria.ro</code>. Vercel → Domains: <a href="https://vercel.com/alinlabau-9308s-projects/~/domains/davittoria.ro">vercel.com/alinlabau-9308s-projects/~/domains/davittoria.ro</a></li>
+    <li><b>G17-2:</b> domeniul în Resend: <a href="https://resend.com/domains">resend.com/domains</a> → Add domain → <code>davittoria.ro</code>, Ireland (eu-west-1). Resend arată 3 înregistrări (MX și TXT pe <code>send.davittoria.ro</code>, TXT <code>resend._domainkey</code>); intră în Vercel DNS, apoi „Verify”. Sau „go” și le fac eu.</li>
+    <li><b>G17-3:</b> cheie API doar de trimitere, pentru domeniu: <a href="https://resend.com/api-keys">resend.com/api-keys</a>. Vercel → Project → Settings → Environment Variables (Production, Sensitive): <code>RESEND_API_KEY</code>, <code>EMAIL_FROM</code> = <code>rezervari@davittoria.ro</code>. Apoi Redeploy.</li>
+    <li><b>B4:</b> o cerere de probă din fiecare formular (Contact: 4 subiecte; Sesizări: cu fotografie); emailul primit la fiecare destinatar; în panou „Email trimis” bifat.</li>
+    <li><b>G17-5 / C3:</b> <code>ALLOW_INDEXING=true</code> când lansezi; apoi republicare și verific <code>robots.txt</code>, <code>noindex</code>, Search Console (C8).</li>
+  </ol>
+</section>
+
+<section id="fisiere">
+  <h2>Fișiere</h2>
+  <div class="table"><table>
+    <tbody>
+      <tr><td>Biblioteca de email</td><td><code>src/lib/requests/email.ts</code></td></tr>
+      <tr><td>Acțiunea formularului</td><td><code>src/app/(frontend)/[lang]/contact/actions.ts</code></td></tr>
+      <tr><td>Câmpul fotografiei, micșorarea</td><td><code>src/components/site/ContactForm.tsx</code>, <code>src/app/(frontend)/[lang]/styles.css</code></td></tr>
+      <tr><td>Cereri primite: „Fotografia bonului”</td><td><code>src/collections/AdminAreas.ts</code>, <code>src/migrations/20261204_135451_f5_s2_bon.ts</code></td></tr>
+      <tr><td>Texte în 7 limbi</td><td><code>src/lib/site/i18n/*.ts</code>, <code>*.client.ts</code></td></tr>
+      <tr><td>Teste</td><td><code>tests/int/f5-email.int.spec.ts</code></td></tr>
+      <tr><td>Documente</td><td><code>docs/DECISIONS.md</code> (D-86), <code>docs/OPEN-QUESTIONS.md</code> (G17), <code>docs/2026_11_25_Trattoria_Checklist_Lansare.md</code>, <code>docs/2026_11_25_Trattoria_Stare_Proiect.md</code>, <code>docs/f5/2026_12_04_Trattoria_F5_Sesiunea2.md</code></td></tr>
+    </tbody>
+  </table></div>
+</section>
+</main>
+
+<footer class="credits"><div class="wrap">
+  100% AI Solutions &amp; Agentic Work-Flows for SMEs<br>
+  Made with ❤️ by BizTech Consulting SRL<br>
+  Alin Labau - AI Project Manager | +40 772 295 031 | www.biztech.ro
+</div></footer>
+</body>
+</html>

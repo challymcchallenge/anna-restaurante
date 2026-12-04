@@ -168,3 +168,15 @@ Niciuna nu blochează faza 0. Coloana „Până la” arată faza înaintea căr
 | # | Întrebare | Când trebuie | Cine răspunde |
 |---|---|---|---|
 | ~~G16-1~~ | ~~Adresa canonică a domeniului: `davittoria.ro` → `www.davittoria.ro` (308) sau invers?~~ — **rezolvat: D-83** („go” de la Alin, 04.12.2026): `www.davittoria.ro` rămâne canonic (site-ul vechi era pe `www`, D-79); C1 și C8 actualizate. [PRESUPUNERE] „go” a fost dat la întreaga propunere, inclusiv la această întrebare; dacă nu, se schimbă doar redirecționarea din Vercel și C1/C8. | — | — |
+
+## Întrebări noi în F5, sesiunea 2 (04.12.2026) — detalii în `docs/f5/2026_12_04_Trattoria_F5_Sesiunea2.md`
+
+| # | Întrebare | Când trebuie | Cine răspunde |
+|---|---|---|---|
+| G17-1 | **Căsuțele de email `@davittoria.ro`.** Zona DNS de pe Vercel nu are MX: dacă pe vechiul hosting existau căsuțe (`rezervari@davittoria.ro` apare în datele vechi), ele nu mai primesc mesaje din ziua mutării. Trebuie adăugate înregistrările MX (și SPF-ul) ale furnizorului de email în DNS-ul Vercel, sau confirmat că nu există căsuțe. | **acum** | Alin |
+| G17-2 | **Domeniul de trimitere în Resend:** propun `davittoria.ro` (ultimul din cele 3 locuri ale planului gratuit), regiunea `eu-west-1` (ca celelalte două). Înregistrările DNS cerute de Resend (MX și TXT pe `send.davittoria.ro`, DKIM `resend._domainkey.davittoria.ro`, DMARC `_dmarc`) le pot adăuga eu în DNS-ul Vercel, cu „go”; sau le pune Alin din cele două panouri. Cheia (`RESEND_API_KEY`, doar trimitere, restrânsă la domeniu) o creează Alin și o pune în Vercel (Production, Sensitive). | înainte de B3 | Alin |
+| G17-3 | **`EMAIL_FROM`:** `rezervari@davittoria.ro` (G14-5), fără căsuță în spate (răspunsurile ajung la vizitator prin „Răspunde”); altă adresă (de exemplu `site@davittoria.ro`)? Valoarea o pune Alin în Vercel; numele restaurantului se adaugă singur. | înainte de B3 | Alin |
+| G17-4 | **Planul Resend:** cu 7 destinatari pe cerere (5 + 2 în copie, D-51), fiecare cerere consumă 7 emailuri; planul gratuit (100/zi) ajunge pentru ~14 cereri pe zi, 3.000/lună pentru ~430. Variante: (a) rămâne așa și urmărim; (b) planul Pro Resend (preț neverificat azi); (c) o singură adresă de grup pe serverul hotelului (de exemplu `site@hotelanna.ro`, care redistribuie), 1 email pe cerere. | la lansare | Alin |
+| G17-5 | **`ALLOW_INDEXING=true` acum?** Site-ul e pe domeniu, dar încă `noindex`. D-20 lega lansarea de premiu; Alin decide momentul. După schimbarea variabilei în Vercel (Production) e nevoie de o republicare. | ziua lansării | Alin |
+| G17-6 | **Email de confirmare către vizitator?** Acum nu se trimite (D-50: „Te sunăm noi”). Dacă îl vrei, intră în bugetul de emailuri (G17-4) și are nevoie de text aprobat. | după lansare | Alin |
+

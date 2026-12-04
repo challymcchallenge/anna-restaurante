@@ -1,9 +1,10 @@
 # Starea proiectului și predarea către sesiunea următoare
 
-Trattoria da Vittoria · 25.11.2026 (actualizat la sfârșitul F5, sesiunea 1, D-78; completat pe 04.12.2026 cu D-83, D-84 și D-85) · scris la cererea lui Alin, ca sesiunea nouă să pornească din fișiere, nu din memoria conversației.
+Trattoria da Vittoria · 25.11.2026 (actualizat la sfârșitul F5, sesiunea 1, D-78; completat pe 04.12.2026 cu D-83, D-84, D-85 și D-86) · scris la cererea lui Alin, ca sesiunea nouă să pornească din fișiere, nu din memoria conversației.
 
 ## Concluzia
 
+- **04.12.2026 (D-86): F5, sesiunea 2, partea 1.** Emailurile cererilor sunt în cod (ADR-009): fiecare cerere salvată pleacă prin adaptorul Resend la destinatarii din panou, cu copie, „Răspunde” către vizitator, numele restaurantului ca expeditor; rezultatul se vede pe cerere („Email trimis” / „Eroare la trimitere”). Fotografia bonului la sesizări (G6-3): câmp nou, micșorare în browser, atașament în email, pe server doar numele (migrația `20261204_135451_f5_s2_bon`). **Domeniul e live:** DNS-ul `davittoria.ro` e pe Vercel, `www.davittoria.ro` servește site-ul nou (încă `noindex`); C4 (13/13 adrese vechi), C5 (ialoc se deschide pe domeniu), C9 (Google Analytics pornește după „Accept”, cookie `_ga_1VRRZDQYG8`) probate pe domeniu; **Lighthouse mobil pe domeniu (C6, mediane din 5):** Acasă 83 (77–89, cu 2 sub țintă; pe adresa Vercel era 86), `/en` 88, `/zh` 86 (atinsă; G11-3 nu mai e nevoie); accesibilitate 100, CLS 0. **Teste: 186/186** (39 de fișiere), tsc 0, lint 0 erori, build OK. **Rămân la Alin (G17):** căsuțele `@davittoria.ro` (zona DNS n-are MX!), domeniul în Resend + DNS, `RESEND_API_KEY` și `EMAIL_FROM` în Vercel, `ALLOW_INDEXING`. Raportul: `docs/f5/2026_12_04_Trattoria_F5_Sesiunea2.md`.
 - **04.12.2026 (D-84, D-85): PR 2 și PR 3 îmbinate pe `main`** (squash, la cererea lui Alin). D-84: `pnpm lint` 0 erori. D-85: seed-ul aplică `collections` înaintea `lists`, deci o bază creată de la zero primește și `/valori-nutritionale` (testul `f3-pasul-10` trecea doar pe baze evoluate). **Teste: 175/175** (38 de fișiere), tsc 0 erori, lint 0 erori. Toate cele trei decizii din 04.12.2026 (D-83, D-84, D-85) sunt pe `main`; ramurile `biztech/vigilant-darwin-4gdj1b` și `biztech/determined-fermat-8c6czs` pot fi șterse.
 - **04.12.2026 (D-83):** captura din panoul Vercel arăta „Niciun restaurant configurat”: restaurantul se găsea doar prin potrivire exactă a adresei. Acum „Adrese pe care se servește site-ul” acceptă `*.vercel.app`; pe producție Trattoria are `www.davittoria.ro`, `davittoria.ro`, `*.vercel.app`. **Codul: ramura `biztech/determined-planck-noqy8w` (PR 1), împins pe `main` cu „go” de la Alin.** Alin a pus domeniile în Vercel; `davittoria.ro` → 308 → `www.davittoria.ro`, canonic `www` (G16-1, „go”); DNS-ul nu e mutat. Mediul local al acestei sesiuni: bază nouă, seed aplicat; pe ea `f3-pasul-10` pică și fără D-83 (de cercetat).
 - **F5, sesiunea 1 e gata și pe producție (D-78).** Rămâne **sesiunea 2**: emailurile prin Resend, domeniul, lansarea (GATE 5). Raportul: `docs/f5/2026_11_25_Trattoria_F5_Sesiunea1.md`.
@@ -24,14 +25,15 @@ Trattoria da Vittoria · 25.11.2026 (actualizat la sfârșitul F5, sesiunea 1, D
 | Site (producție) | https://anna-restaurante-alinlabau-9308s-projects.vercel.app |
 | Panou | https://anna-restaurante-alinlabau-9308s-projects.vercel.app/admin |
 | Cod | GitHub `challymcchallenge/anna-restaurante`, ramura `main` (D-08); sesiunea D-83: `biztech/determined-planck-noqy8w` (PR #1, pe `main`); sesiunea D-84 (lint): `biztech/vigilant-darwin-4gdj1b` (PR #2, îmbinat pe `main` la 03:51 UTC); sesiunea D-85 (seed): `biztech/determined-fermat-8c6czs` (PR #3, îmbinat pe `main` pe 04.12.2026); sesiunile anterioare: `biztech/dazzling-rubin-m26pdx` |
-| Deciziile | `docs/DECISIONS.md` (ultima: D-85) |
-| Întrebări deschise | `docs/OPEN-QUESTIONS.md` (G16-1 rezolvată: `www` canonic; rămân cele vechi, pentru Alin) |
+| Deciziile | `docs/DECISIONS.md` (ultima: D-86) |
+| Întrebări deschise | `docs/OPEN-QUESTIONS.md` (**G17-1 … G17-6 noi, 04.12.2026:** căsuțele de email, Resend, `EMAIL_FROM`, planul, indexarea, confirmarea către vizitator; rămân și cele vechi) |
 | Ce lipsește de la Alin | `docs/materiale-necesare.md`, secțiunea „Ce așteaptă de la Alin” de mai jos |
-| Ultima migrație | `20261125_134155_f5_requests_retention` |
-| F5 | Planul `docs/2026_11_25_Trattoria_F5_Plan.md`, raportul sesiunii 1 `docs/f5/2026_11_25_Trattoria_F5_Sesiunea1.md`, auditul `docs/f5/2026_11_25_Trattoria_Audit_F5.md`, adresele vechi `docs/f5/2026_11_25_Trattoria_Adrese_vechi.md` |
+| Ultima migrație | `20261204_135451_f5_s2_bon` (coloana „Fotografia bonului” la Cereri primite) |
+| F5 | Planul `docs/2026_11_25_Trattoria_F5_Plan.md`, raportul sesiunii 1 `docs/f5/2026_11_25_Trattoria_F5_Sesiunea1.md`, **raportul sesiunii 2 (partea 1) `docs/f5/2026_12_04_Trattoria_F5_Sesiunea2.md`**, auditul `docs/f5/2026_11_25_Trattoria_Audit_F5.md`, adresele vechi `docs/f5/2026_11_25_Trattoria_Adrese_vechi.md` |
 | Ghidul editorului, checklist-ul | `docs/2026_11_25_Trattoria_Ghid_Editor.md`, `docs/2026_11_25_Trattoria_Checklist_Lansare.md` |
 | Raportul F4 | `docs/2026_11_25_Trattoria_F4.md` |
 | Raportul F5, sesiunea 1 (HTML, privat) | https://claude.ai/artifact/WPqR2GLALuLnmtKHexFkhZ |
+| Raportul F5, sesiunea 2, partea 1 (HTML, privat; 04.12.2026) | https://claude.ai/artifact/Draa3g9VooTc6NUHxM8Lp6 (în repo: `docs/f5/2026_12_04_Trattoria_F5_Sesiunea2.html`) |
 | Ghidul editorului (HTML, privat) | https://claude.ai/artifact/45BL6VdJMtaUea1bxX3Ujp |
 | Manualul de utilizare (26.11.2026, D-82) | `docs/manual/2026_11_26_Trattoria_Manual_Utilizare.html` și `.pdf` (57 de pagini); generatorul în `scripts/manual/` |
 | Playbook-ul proiectului (26.11.2026) | `docs/playbooks/2026_11_26_Trattoria_Playbook_Proiect.md` (+ `.html`); pagina: https://claude.ai/artifact/UtWSXDK2rGUhp9sV5nsndU |
@@ -56,6 +58,14 @@ Vercel: proiectul `prj_fUZFnSKhbgQ253uFVnheAfPFswnR`, echipa `team_lDyFQlTkuMOZx
 
 ## Ce așteaptă de la Alin
 
+**04.12.2026, D-86 (F5, sesiunea 2), în ordine:**
+
+1. **G17-1, acum:** `davittoria.ro` avea căsuțe de email? Zona DNS de pe Vercel are doar înregistrările Vercel; fără MX, mesajele către `@davittoria.ro` se pierd. Dacă da: înregistrările MX/SPF ale furnizorului de email, în Vercel → Domains → davittoria.ro → DNS Records (https://vercel.com/alinlabau-9308s-projects/~/domains/davittoria.ro).
+2. **G17-2:** domeniul `davittoria.ro` în Resend (https://resend.com/domains, regiunea `eu-west-1`) și cele 3–4 înregistrări DNS cerute, în Vercel; sau „go” și le adaug eu (Resend + DNS Vercel, fără secrete).
+3. **G17-3:** `EMAIL_FROM` (propus `rezervari@davittoria.ro`) și `RESEND_API_KEY` (cheie doar de trimitere, pentru domeniu; https://resend.com/api-keys) în Vercel → Settings → Environment Variables (Production, Sensitive), apoi republicare; apoi B4: o cerere de probă din fiecare formular, cu emailul primit.
+4. **G17-4:** planul Resend față de cei 7 destinatari pe cerere (~14 cereri pe zi pe planul gratuit).
+5. **G17-5:** `ALLOW_INDEXING=true` când decizi lansarea (apoi republicare; C3).
+
 **04.12.2026, D-83:** PR 1 împins pe `main` cu „go” și publicat (03:25 UTC). **Verificat pe producție:** `anna-restaurante.vercel.app`, aliasul echipei, aliasul `git-main` și adresa publicării (`anna-restaurante-fq6rogdz6-…`, cea folosită de captura din panoul Vercel) arată site-ul: titlul „Trattoria da Vittoria · The Best Restaurant in Town”, 0 apariții ale paginii „Niciun restaurant configurat”. G16-1 răspuns („go”): `www` canonic. **PR 2 (lint, D-84) și PR 3 (seed, D-85) aduse la zi de Claude**, cu numerele noi și conflictele rezolvate; PR 3 conține și PR 2. **Îmbinate pe `main` pe 04.12.2026:** PR 2 (squash, 03:51 UTC), apoi PR 3 (squash, la cererea lui Alin, după ce `main` a fost îmbinat în ramură de două ori și suita a trecut 175/175). Publicarea pe producție rulează seed-ul, care nu schimbă nimic acolo (toate cheile sunt în jurnal).
 
 0. **Din F5 (noi):** parantezele drepte din Cookies și Confidențialitate, la jurist (D-80); opțional „Nivel de preț (pentru Google)” în Setări → Integrări. Lista completă, în ordine: `docs/2026_11_25_Trattoria_Checklist_Lansare.md`.
@@ -70,7 +80,7 @@ Vercel: proiectul `prj_fUZFnSKhbgQ253uFVnheAfPFswnR`, echipa `team_lDyFQlTkuMOZx
 
 - **F4:** gata, cu cererile D-66 … D-72. Efectele, sunetul, 3D și tema sunt mutate după lansare (D-33).
 - **F5, sesiunea 1:** gata (D-78).
-- **F5, sesiunea 2:** emailurile prin Resend pentru toate formularele (ADR-009) și fotografia bonului la sesizări (G6-3); domeniul `davittoria.ro`, `ALLOW_INDEXING=true`, redirecționările probate pe domeniu, ialoc și Lighthouse (inclusiv `/zh`, G11-3) pe domeniu; curățenia importului (D-75); GATE 5. Pașii: checklist-ul de lansare, secțiunile B și C.
+- **F5, sesiunea 2, partea 1 (04.12.2026, D-86): gata în cod** — emailurile prin Resend (ADR-009), fotografia bonului (G6-3); pe domeniu probate C4, C5, C9 și Lighthouse (C6: Acasă 83, `/en` 88, `/zh` 86). **Partea 2 (după răspunsurile G17):** domeniul `davittoria.ro` în Resend, cheia și `EMAIL_FROM` în Vercel, B4 (emailuri reale primite), `ALLOW_INDEXING=true` (C3), C7, C8 (Search Console, Business Profile), curățenia importului (B2, D-75), GATE 5.
 - **La final:** playbook-ul proiectului în vault-ul Obsidian, după standardul de denumire.
 
 ## Importul în masă al fotografiilor (D-75, gata)
@@ -92,7 +102,7 @@ Alin are multe fotografii într-un dosar local și încărcarea una câte una du
 ## Note tehnice pentru sesiunea nouă
 
 - **Local:** Postgres 16 în container. Dacă serverul nu pornește cu `ECONNREFUSED 5432`: `pg_ctlcluster 16 main start`. Apoi `pnpm dev` (port 3000). Valorile din `.env.local` nu se citesc și nu se afișează; pentru date se folosesc scripturi temporare `pnpm payload run scripts/tmp-x.ts`, șterse după. Local, fișierele media stau pe disc (`media/`), nu în Supabase.
-- **Verificări:** `pnpm exec tsc --noEmit`, `pnpm lint` (0 erori; avertismentele sunt vechi; scripturile `.cjs` din `scripts/` sunt scutite de `no-require-imports` prin `eslint.config.mjs`, D-84), `pnpm vitest run --config ./vitest.config.mts` (175/175, 38 de fișiere, pe o bază locală nouă, 04.12.2026), `pnpm build`.
+- **Verificări:** `pnpm exec tsc --noEmit`, `pnpm lint` (0 erori; avertismentele sunt vechi; scripturile `.cjs` din `scripts/` sunt scutite de `no-require-imports` prin `eslint.config.mjs`, D-84), `pnpm vitest run --config ./vitest.config.mts` (186/186, 39 de fișiere, 04.12.2026, după D-86), `pnpm build`.
 - **Seed-ul pe o bază nouă (D-85, 04.12.2026):** `collections` se aplică înaintea `lists`. Până la D-85 era invers, iar pe o bază creată de la zero lista F5 de redirecționări umplea colecția și `applyOnce` sărea `/valori-nutritionale` (testul `f3-pasul-10` pica). Dacă un test de seed pică doar pe o bază nouă, compară raportul `[seed]` cu cel de pe producție: o cheie de colecție care lipsește din raport, dar apare în `starterContentLog`, înseamnă colecție notată fără să fie creată.
 - **Build de producție local:** `pnpm build && npx next start -p 3100`. Atenție: **rutarea Vercel diferă de `next start`** (sufixele `.rsc` / `.segments`, D-72). Ordinea exactă a rutelor primită de Vercel se vede cu un adaptor de diagnostic: un modul cu `onBuildComplete(ctx)` care scrie `ctx.routing` într-un fișier, rulat cu `NEXT_ADAPTER_PATH=<modul> pnpm build`.
 - **Next 16 în dev:** dacă paginile arată date vechi, oprește serverul și șterge `.next/dev/cache/fetch-cache`. Scripturile `payload run` nu pot goli cache-ul Next (`revalidateTag` merge doar într-o cerere Next).
@@ -104,6 +114,7 @@ Alin are multe fotografii într-un dosar local și încărcarea una câte una du
 
 ## Note tehnice F5
 
+- **Emailurile cererilor (D-86):** `src/lib/requests/email.ts` (`buildRequestEmail`, `validateReceipt`, `sendRequestEmail`), legate în `src/app/(frontend)/[lang]/contact/actions.ts` după `payload.create`. Adaptorul `@payloadcms/email-resend` trimite JSON la `api.resend.com/emails`: atașamentele merg în base64, nu ca Buffer. Fără `RESEND_API_KEY`, Payload folosește adaptorul „console” (`payload.email.name === 'console'`): emailul apare în jurnal, iar cererea primește „Eroare la trimitere: RESEND_API_KEY lipsește”. Probă locală cap-coadă: build + `next start -p 3100`, Playwright trimite sesizarea cu o fotografie de 3000 × 4000 px, care se micșorează în browser (`createImageBitmap` + canvas, 1600 px JPEG) înainte de a pleca; cererea de probă se șterge după. Corpul acțiunilor de server: `experimental.serverActions.bodySizeLimit = '5mb'` în `next.config.ts` (Vercel oprește oricum peste 4,5 MB).
 - **SEO:** `src/lib/site/seo.ts` (`pageMetadata`, `restaurantLd`, `websiteLd`, `eventsLd`, `sitemapEntries`), `src/components/site/JsonLd.tsx`, `src/app/sitemap.ts`. Funcțiile pure de limbă stau în `src/lib/site/alternates.ts` (fără `next/root-params`, ca să poată fi testate); `locale.ts` le re-exportă.
 - **Redirecționări:** `src/app/(frontend)/[lang]/[slug]/[...rest]/page.tsx` (adrese cu mai multe segmente), `getRedirect()` în `data.ts`, `normalizeOldPath()` în `src/lib/redirect-path.ts`. Seed: `lists` acceptă `keepPlaceholders` (colecții fără „Provizoriu”).
 - **Cereri vechi:** `src/lib/requests/cleanup.ts`, `GET /api/cleanup-requests`, `vercel.json` → `crons` (02:23 UTC). `CRON_SECRET` pus de Alin pe 25.11.2026 (Production, Sensitive): fără cod sau cu cod greșit, 401. Raportul fiecărei rulări apare în jurnalul Vercel („[cereri] ștergerea automată”).
@@ -123,7 +134,7 @@ Alin are multe fotografii într-un dosar local și încărcarea una câte una du
 
 Textul de lipit la începutul sesiunii:
 
-> Continuăm proiectul Trattoria da Vittoria. Citește întâi `CLAUDE.md`, apoi `docs/2026_11_25_Trattoria_Stare_Proiect.md`, `docs/DECISIONS.md` (până la D-85), `docs/OPEN-QUESTIONS.md`, `docs/PLAN.md` (Faza 5), `docs/f5/2026_11_25_Trattoria_F5_Sesiunea1.md` și `docs/2026_11_25_Trattoria_Checklist_Lansare.md`. [Pornește F5, sesiunea 2 (Resend și domeniul) / altă cerere]
+> Continuăm proiectul Trattoria da Vittoria. Citește întâi `CLAUDE.md`, apoi `docs/2026_11_25_Trattoria_Stare_Proiect.md`, `docs/DECISIONS.md` (până la D-86), `docs/OPEN-QUESTIONS.md` (G17), `docs/PLAN.md` (Faza 5), `docs/f5/2026_12_04_Trattoria_F5_Sesiunea2.md` și `docs/2026_11_25_Trattoria_Checklist_Lansare.md`. [Răspunsurile la G17 / Continuă F5, sesiunea 2, partea 2 (Resend pe producție, lansarea) / altă cerere]
 
 ---
 

@@ -80,6 +80,8 @@ export const en: Dict = {
     visitDate: 'Choose the date of your visit, today at the latest.',
     reason: 'Choose the reason for your complaint.',
     description: 'Tell us briefly what happened.',
+    receiptType: 'The receipt photo must be an image (JPG, PNG or HEIC).',
+    receiptSize: 'The receipt photo is too large: 4 MB at most.',
     tooLong: (max: number) => `${max} characters at most.`,
     unavailable: 'The form isn’t available right now.',
     failed: 'The request couldn’t be sent. Try again or give us a call.',

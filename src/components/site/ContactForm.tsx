@@ -15,8 +15,48 @@ import { Icon } from './Icons'
  * - Subiectele sunt butoane radio: câmpurile potrivite apar prin CSS (`:has`), deci și fără JavaScript.
  * - Greșelile apar lângă câmp, cu text și semn (nu doar culoare); sus, câte câmpuri lipsesc;
  *   focusul sare la primul câmp greșit. Ce s-a scris rămâne în formular.
- * - Confirmarea spune ce s-a cerut și cine răspunde; emailul de confirmare vine în F5 (D-36).
+ * - Confirmarea spune ce s-a cerut și cine răspunde; cererea pleacă pe email la destinatarii din panou
+ *   (F5, sesiunea 2), fără email de confirmare către vizitator (D-50).
+ * - La sesizări, fotografia bonului (G6-3): se micșorează în browser înainte de trimitere, ca să stea
+ *   sub limita de 4 MB; merge doar ca atașament în email.
  */
+
+const RECEIPT_SHRINK_FROM = 1_500_000
+const RECEIPT_MAX_EDGE = 1600
+
+/**
+ * Micșorează fotografia bonului în browser (cel mult 1600 px pe latura lungă, JPEG), ca cererea să
+ * rămână sub limita de 4 MB. Dacă browserul nu poate decoda fișierul (de exemplu HEIC în Chrome),
+ * fișierul rămâne cum e și decide serverul.
+ */
+async function shrinkReceipt(file: File): Promise<File | null> {
+  if (file.size < RECEIPT_SHRINK_FROM || typeof createImageBitmap !== 'function') return null
+  try {
+    const bitmap = await createImageBitmap(file)
+    const scale = Math.min(1, RECEIPT_MAX_EDGE / Math.max(bitmap.width, bitmap.height))
+    const canvas = document.createElement('canvas')
+    canvas.width = Math.max(1, Math.round(bitmap.width * scale))
+    canvas.height = Math.max(1, Math.round(bitmap.height * scale))
+    canvas.getContext('2d')?.drawImage(bitmap, 0, 0, canvas.width, canvas.height)
+    bitmap.close()
+    const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.82))
+    if (!blob || blob.size >= file.size) return null
+    return new File([blob], file.name.replace(/\.[^.]+$/, '') + '.jpg', { type: 'image/jpeg' })
+  } catch {
+    return null
+  }
+}
+
+async function onReceiptChange(event: React.ChangeEvent<HTMLInputElement>) {
+  const input = event.currentTarget
+  const file = input.files?.[0]
+  if (!file || typeof DataTransfer === 'undefined') return
+  const smaller = await shrinkReceipt(file)
+  if (!smaller || input.files?.[0] !== file) return
+  const transfer = new DataTransfer()
+  transfer.items.add(smaller)
+  input.files = transfer.files
+}
 
 export type ContactFormProps = {
   mode: 'contact' | 'complaint'
@@ -345,6 +385,9 @@ export function ContactForm(props: ContactFormProps) {
           </fieldset>
           <Field errorMark={UI.form.errorMark} name="ospatar" label={UI.form.waiter} hint={UI.form.waiterHint} error={errors.ospatar}>
             <input type="text" maxLength={60} defaultValue={v('ospatar')} />
+          </Field>
+          <Field errorMark={UI.form.errorMark} name="bon" label={UI.form.receipt} hint={UI.form.receiptHint} error={errors.bon}>
+            <input type="file" className="cf-file" accept="image/*" onChange={onReceiptChange} />
           </Field>
         </div>
       )}

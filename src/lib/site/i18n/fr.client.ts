@@ -93,6 +93,8 @@ export const frClient: ClientDict = {
     description: 'Ce qui s’est passé',
     waiter: 'Serveur (facultatif)',
     waiterHint: 'Le nom figurant sur le ticket, si vous le connaissez',
+    receipt: 'Photo du ticket (facultatif)',
+    receiptHint: 'Une image (JPG, PNG, HEIC), 4 Mo maximum. Elle est envoyée uniquement au responsable, par e-mail ; nous ne la conservons pas sur le site.',
     complaintTitle: 'Réclamations',
     complaintIntro:
       'Nous sommes désolés que quelque chose ne se soit pas passé comme il fallait. Dites-nous ce qui s’est passé : le responsable du restaurant vous répondra.',
