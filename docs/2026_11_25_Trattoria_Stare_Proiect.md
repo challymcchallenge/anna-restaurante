@@ -22,7 +22,7 @@ Trattoria da Vittoria · 25.11.2026 (actualizat la sfârșitul F5, sesiunea 1, D
 |---|---|
 | Site (producție) | https://anna-restaurante-alinlabau-9308s-projects.vercel.app |
 | Panou | https://anna-restaurante-alinlabau-9308s-projects.vercel.app/admin |
-| Cod | GitHub `challymcchallenge/anna-restaurante`, ramura `main` (D-08); sesiunea D-83: `biztech/determined-planck-noqy8w` (PR în draft); sesiunile anterioare: `biztech/dazzling-rubin-m26pdx` |
+| Cod | GitHub `challymcchallenge/anna-restaurante`, ramura `main` (D-08); sesiunea D-83: `biztech/determined-planck-noqy8w` (PR #1, pe `main`); sesiunea D-84 (lint): `biztech/vigilant-darwin-4gdj1b` (PR #2 în draft); sesiunea D-85 (seed): `biztech/determined-fermat-8c6czs` (PR #3 în draft, conține și PR #2); sesiunile anterioare: `biztech/dazzling-rubin-m26pdx` |
 | Deciziile | `docs/DECISIONS.md` (ultima: D-85) |
 | Întrebări deschise | `docs/OPEN-QUESTIONS.md` (G16-1 rezolvată: `www` canonic; rămân cele vechi, pentru Alin) |
 | Ce lipsește de la Alin | `docs/materiale-necesare.md`, secțiunea „Ce așteaptă de la Alin” de mai jos |
