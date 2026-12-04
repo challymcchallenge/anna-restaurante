@@ -31,6 +31,12 @@ const eslintConfig = [
     rules: { '@next/next/no-img-element': 'off' },
   },
   {
+    // D-83: scripturile Node CommonJS din scripts/ (importul foto/video, generatorul manualului D-82) nu sunt
+    // cod de aplicație; require() e forma lor firească, nu se rescriu pe import.
+    files: ['scripts/**/*.cjs'],
+    rules: { '@typescript-eslint/no-require-imports': 'off' },
+  },
+  {
     ignores: [
       '.next/',
       'src/payload-types.ts',

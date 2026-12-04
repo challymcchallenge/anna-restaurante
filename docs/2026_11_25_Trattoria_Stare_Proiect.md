@@ -1,6 +1,6 @@
 # Starea proiectului și predarea către sesiunea următoare
 
-Trattoria da Vittoria · 25.11.2026 (actualizat la sfârșitul F5, sesiunea 1, D-78) · scris la cererea lui Alin, ca sesiunea nouă să pornească din fișiere, nu din memoria conversației.
+Trattoria da Vittoria · 25.11.2026 (actualizat 04.12.2026, D-83) · scris la cererea lui Alin, ca sesiunea nouă să pornească din fișiere, nu din memoria conversației.
 
 ## Concluzia
 
@@ -22,7 +22,7 @@ Trattoria da Vittoria · 25.11.2026 (actualizat la sfârșitul F5, sesiunea 1, D
 | Site (producție) | https://anna-restaurante-alinlabau-9308s-projects.vercel.app |
 | Panou | https://anna-restaurante-alinlabau-9308s-projects.vercel.app/admin |
 | Cod | GitHub `challymcchallenge/anna-restaurante`, ramura `main` (D-08); copia sesiunii: `biztech/dazzling-rubin-m26pdx` |
-| Deciziile | `docs/DECISIONS.md` (ultima: D-82) |
+| Deciziile | `docs/DECISIONS.md` (ultima: D-83) |
 | Întrebări deschise | `docs/OPEN-QUESTIONS.md` (niciuna nouă; rămân cele vechi, pentru Alin) |
 | Ce lipsește de la Alin | `docs/materiale-necesare.md`, secțiunea „Ce așteaptă de la Alin” de mai jos |
 | Ultima migrație | `20261125_134155_f5_requests_retention` |
@@ -88,7 +88,7 @@ Alin are multe fotografii într-un dosar local și încărcarea una câte una du
 ## Note tehnice pentru sesiunea nouă
 
 - **Local:** Postgres 16 în container. Dacă serverul nu pornește cu `ECONNREFUSED 5432`: `pg_ctlcluster 16 main start`. Apoi `pnpm dev` (port 3000). Valorile din `.env.local` nu se citesc și nu se afișează; pentru date se folosesc scripturi temporare `pnpm payload run scripts/tmp-x.ts`, șterse după. Local, fișierele media stau pe disc (`media/`), nu în Supabase.
-- **Verificări:** `pnpm exec tsc --noEmit`, `pnpm lint` (0 erori; avertismentele sunt vechi), `pnpm vitest run --config ./vitest.config.mts` (138/138), `pnpm build`.
+- **Verificări:** `pnpm exec tsc --noEmit`, `pnpm lint` (0 erori; avertismentele sunt vechi; scripturile `.cjs` din `scripts/` sunt scutite de `no-require-imports` prin `eslint.config.mjs`, D-83), `pnpm vitest run --config ./vitest.config.mts` (138/138), `pnpm build`.
 - **Build de producție local:** `pnpm build && npx next start -p 3100`. Atenție: **rutarea Vercel diferă de `next start`** (sufixele `.rsc` / `.segments`, D-72). Ordinea exactă a rutelor primită de Vercel se vede cu un adaptor de diagnostic: un modul cu `onBuildComplete(ctx)` care scrie `ctx.routing` într-un fișier, rulat cu `NEXT_ADAPTER_PATH=<modul> pnpm build`.
 - **Next 16 în dev:** dacă paginile arată date vechi, oprește serverul și șterge `.next/dev/cache/fetch-cache`. Scripturile `payload run` nu pot goli cache-ul Next (`revalidateTag` merge doar într-o cerere Next).
 - **Contrast:** `node scripts/f2/contrast-measure.mjs <url> <etichetă> <out.json>`; medalionul din antet dă rezultate false la derulare, se repetă cu `.site-header` ascuns (D-62). Pentru textul de pe copertă (D-70): fundalul fotografiat cu textul ascuns, pe fiecare cadru, percentila 95 a luminozității din spatele textului.
@@ -118,7 +118,7 @@ Alin are multe fotografii într-un dosar local și încărcarea una câte una du
 
 Textul de lipit la începutul sesiunii:
 
-> Continuăm proiectul Trattoria da Vittoria. Citește întâi `CLAUDE.md`, apoi `docs/2026_11_25_Trattoria_Stare_Proiect.md`, `docs/DECISIONS.md` (până la D-81), `docs/OPEN-QUESTIONS.md`, `docs/PLAN.md` (Faza 5), `docs/f5/2026_11_25_Trattoria_F5_Sesiunea1.md` și `docs/2026_11_25_Trattoria_Checklist_Lansare.md`. [Pornește F5, sesiunea 2 (Resend și domeniul) / altă cerere]
+> Continuăm proiectul Trattoria da Vittoria. Citește întâi `CLAUDE.md`, apoi `docs/2026_11_25_Trattoria_Stare_Proiect.md`, `docs/DECISIONS.md` (până la D-83), `docs/OPEN-QUESTIONS.md`, `docs/PLAN.md` (Faza 5), `docs/f5/2026_11_25_Trattoria_F5_Sesiunea1.md` și `docs/2026_11_25_Trattoria_Checklist_Lansare.md`. [Pornește F5, sesiunea 2 (Resend și domeniul) / altă cerere]
 
 ---
 
