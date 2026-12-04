@@ -66,6 +66,7 @@ type SeedFile = {
    * Se aplică o singură dată pe versiune (jurnalul `list:<colecție>:<versiune>`): șterge doar
    * elementele bifate „Provizoriu” (exemplele de pornire), apoi adaugă rândurile care nu există deja
    * (potrivire pe câmpurile din `matchOn`). Ce a adăugat Administratorul nu se atinge.
+   * Se aplică după `collections` (D-83): pe un restaurant nou, întâi conținutul de pornire, apoi listele.
    */
   lists?: {
     collection: CollectionSlug
@@ -368,44 +369,6 @@ export async function seedStarterContent({
     if (seed.settings) await applyOnce('settings', [seed.settings])
     if (seed.homePage) await applyOnce('home-page', [seed.homePage])
 
-    for (const list of seed.lists ?? []) {
-      const key = `list:${list.collection}:${list.version}`
-      if (log[key]) continue
-      const { docs: examples } = list.keepPlaceholders
-        ? { docs: [] }
-        : await payload.delete({
-            collection: list.collection,
-            where: { and: [{ tenant: { equals: tenant.id } }, { placeholder: { equals: true } }] },
-            req,
-            context: ctx,
-          })
-      const { docs: existing } = await payload.find({
-        collection: list.collection,
-        where: { tenant: { equals: tenant.id } },
-        limit: 2000,
-        depth: 0,
-        pagination: false,
-        req,
-      })
-      const signature = (doc: Record<string, unknown>) =>
-        JSON.stringify(list.matchOn.map((f) => (isEmpty(doc[f]) ? null : doc[f])))
-      const known = new Set(existing.map((d) => signature(d as unknown as Record<string, unknown>)))
-      let added = 0
-      for (const item of list.items) {
-        if (known.has(signature(item))) continue
-        await payload.create({
-          collection: list.collection,
-          data: { ...(resolveValues(item) as object), ...base } as any,
-          req,
-          context: ctx,
-        })
-        added++
-      }
-      created[`${list.collection}:lista`] = added
-      if (examples.length) created[`${list.collection}:exemple-sterse`] = examples.length
-      log[key] = now
-    }
-
     if (seed.media?.length) {
       for (const item of seed.media) {
         const { docs: found } = await payload.find({
@@ -472,6 +435,47 @@ export async function seedStarterContent({
       Record<string, unknown>[],
     ][]) {
       await applyOnce(collection, items)
+    }
+
+    // Listele versionate vin după colecții (D-83): pe un restaurant nou, întâi conținutul de pornire,
+    // apoi adăugirile, în ordinea în care s-au întâmplat pe producție. Invers, lista umplea colecția și
+    // `applyOnce` o sărea ca „ne-goală” (lipsea /valori-nutritionale).
+    for (const list of seed.lists ?? []) {
+      const key = `list:${list.collection}:${list.version}`
+      if (log[key]) continue
+      const { docs: examples } = list.keepPlaceholders
+        ? { docs: [] }
+        : await payload.delete({
+            collection: list.collection,
+            where: { and: [{ tenant: { equals: tenant.id } }, { placeholder: { equals: true } }] },
+            req,
+            context: ctx,
+          })
+      const { docs: existing } = await payload.find({
+        collection: list.collection,
+        where: { tenant: { equals: tenant.id } },
+        limit: 2000,
+        depth: 0,
+        pagination: false,
+        req,
+      })
+      const signature = (doc: Record<string, unknown>) =>
+        JSON.stringify(list.matchOn.map((f) => (isEmpty(doc[f]) ? null : doc[f])))
+      const known = new Set(existing.map((d) => signature(d as unknown as Record<string, unknown>)))
+      let added = 0
+      for (const item of list.items) {
+        if (known.has(signature(item))) continue
+        await payload.create({
+          collection: list.collection,
+          data: { ...(resolveValues(item) as object), ...base } as any,
+          req,
+          context: ctx,
+        })
+        added++
+      }
+      created[`${list.collection}:lista`] = added
+      if (examples.length) created[`${list.collection}:exemple-sterse`] = examples.length
+      log[key] = now
     }
 
     for (const fill of seed.mediaFill ?? []) {
