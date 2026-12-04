@@ -167,4 +167,4 @@ Niciuna nu blochează faza 0. Coloana „Până la” arată faza înaintea căr
 
 | # | Întrebare | Când trebuie | Cine răspunde |
 |---|---|---|---|
-| G16-1 | **Adresa canonică a domeniului:** în Vercel ai pus `davittoria.ro` → `www.davittoria.ro` (308), iar checklist-ul (C1) spunea invers. Propunere: rămâne `www.davittoria.ro`, pentru că site-ul vechi era pe `www` (D-79) și Google păstrează istoricul; atunci sitemap-ul pentru Search Console (C8) e `https://www.davittoria.ro/sitemap.xml`. Site-ul merge oricum pe amândouă (D-83). Confirmi? | înainte de mutarea DNS | Alin |
+| ~~G16-1~~ | ~~Adresa canonică a domeniului: `davittoria.ro` → `www.davittoria.ro` (308) sau invers?~~ — **rezolvat: D-83** („go” de la Alin, 04.12.2026): `www.davittoria.ro` rămâne canonic (site-ul vechi era pe `www`, D-79); C1 și C8 actualizate. [PRESUPUNERE] „go” a fost dat la întreaga propunere, inclusiv la această întrebare; dacă nu, se schimbă doar redirecționarea din Vercel și C1/C8. | — | — |

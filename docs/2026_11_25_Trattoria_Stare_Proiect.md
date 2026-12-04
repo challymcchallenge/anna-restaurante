@@ -4,7 +4,7 @@ Trattoria da Vittoria · 25.11.2026 (actualizat la sfârșitul F5, sesiunea 1, D
 
 ## Concluzia
 
-- **04.12.2026 (D-83):** captura din panoul Vercel arăta „Niciun restaurant configurat”: restaurantul se găsea doar prin potrivire exactă a adresei. Acum „Adrese pe care se servește site-ul” acceptă `*.vercel.app`; pe producție Trattoria are `www.davittoria.ro`, `davittoria.ro`, `*.vercel.app`. **Codul e pe ramura `biztech/determined-planck-noqy8w` (PR în draft), intră pe producție la îmbinarea în `main`.** Alin a pus domeniile în Vercel (`davittoria.ro` → `www`, G16-1); DNS-ul nu e mutat. Mediul local al acestei sesiuni: bază nouă, seed aplicat; pe ea `f3-pasul-10` pică și fără D-83 (de cercetat).
+- **04.12.2026 (D-83):** captura din panoul Vercel arăta „Niciun restaurant configurat”: restaurantul se găsea doar prin potrivire exactă a adresei. Acum „Adrese pe care se servește site-ul” acceptă `*.vercel.app`; pe producție Trattoria are `www.davittoria.ro`, `davittoria.ro`, `*.vercel.app`. **Codul: ramura `biztech/determined-planck-noqy8w` (PR 1), împins pe `main` cu „go” de la Alin.** Alin a pus domeniile în Vercel; `davittoria.ro` → 308 → `www.davittoria.ro`, canonic `www` (G16-1, „go”); DNS-ul nu e mutat. Mediul local al acestei sesiuni: bază nouă, seed aplicat; pe ea `f3-pasul-10` pică și fără D-83 (de cercetat).
 - **F5, sesiunea 1 e gata și pe producție (D-78).** Rămâne **sesiunea 2**: emailurile prin Resend, domeniul, lansarea (GATE 5). Raportul: `docs/f5/2026_11_25_Trattoria_F5_Sesiunea1.md`.
 - Sesiunea 1: date structurate (Restaurant cu premiul, WebSite, serile ca Event), sitemap pe limbi (77 de adrese), Open Graph propriu pe fiecare pagină, redirecționările de pe davittoria.ro (16 adrese citite), ștergerea automată a cererilor (12 luni, pornită: `CRON_SECRET` pus de Alin, verificat 401), auditul de finisare 16 → 18/20, ghidul editorului, checklist-ul de lansare. **Proba de navigare prin linkuri pe producție: 2.288 de clicuri în 7 limbi, 0 greșite.**
 - **Lighthouse mobil după F5 (producție, 5 rulări, mașina liberă):** Acasă 89, `/en` 89, `/zh` 80 (G11-3, se re-măsoară pe domeniu); accesibilitate 100, CLS 0. **Teste: 155/155** (33 de fișiere).
@@ -24,7 +24,7 @@ Trattoria da Vittoria · 25.11.2026 (actualizat la sfârșitul F5, sesiunea 1, D
 | Panou | https://anna-restaurante-alinlabau-9308s-projects.vercel.app/admin |
 | Cod | GitHub `challymcchallenge/anna-restaurante`, ramura `main` (D-08); sesiunea D-83: `biztech/determined-planck-noqy8w` (PR în draft); sesiunile anterioare: `biztech/dazzling-rubin-m26pdx` |
 | Deciziile | `docs/DECISIONS.md` (ultima: D-83) |
-| Întrebări deschise | `docs/OPEN-QUESTIONS.md` (nouă: G16-1, adresa canonică `www`; rămân cele vechi, pentru Alin) |
+| Întrebări deschise | `docs/OPEN-QUESTIONS.md` (G16-1 rezolvată: `www` canonic; rămân cele vechi, pentru Alin) |
 | Ce lipsește de la Alin | `docs/materiale-necesare.md`, secțiunea „Ce așteaptă de la Alin” de mai jos |
 | Ultima migrație | `20261125_134155_f5_requests_retention` |
 | F5 | Planul `docs/2026_11_25_Trattoria_F5_Plan.md`, raportul sesiunii 1 `docs/f5/2026_11_25_Trattoria_F5_Sesiunea1.md`, auditul `docs/f5/2026_11_25_Trattoria_Audit_F5.md`, adresele vechi `docs/f5/2026_11_25_Trattoria_Adrese_vechi.md` |
@@ -55,7 +55,7 @@ Vercel: proiectul `prj_fUZFnSKhbgQ253uFVnheAfPFswnR`, echipa `team_lDyFQlTkuMOZx
 
 ## Ce așteaptă de la Alin
 
-**Întâi (04.12.2026, D-83):** îmbinarea PR-ului de pe `biztech/determined-planck-noqy8w` în `main` (sau GO ca să împing direct pe `main`, D-08), apoi verificarea: https://anna-restaurante.vercel.app și captura din panoul Vercel arată site-ul. Răspunsul la G16-1 (`www` canonic) înainte de mutarea DNS.
+**04.12.2026, D-83:** PR 1 împins pe `main` cu „go”; de verificat după publicare: https://anna-restaurante.vercel.app și captura din panoul Vercel arată site-ul. G16-1 răspuns („go”): `www` canonic. PR 2 (lint, D-84) și PR 3 (seed, D-85) aduse la zi de Claude, de îmbinat de Alin, în ordine.
 
 0. **Din F5 (noi):** parantezele drepte din Cookies și Confidențialitate, la jurist (D-80); opțional „Nivel de preț (pentru Google)” în Setări → Integrări. Lista completă, în ordine: `docs/2026_11_25_Trattoria_Checklist_Lansare.md`.
 1. **PDF-ul listei de vinuri:** Biblioteca media → Creează → „Ce încarci?” → „Document PDF” → „Alege și convertește” → Salvează; apoi Pagina Acasă → Vinuri → „Lista de vinuri în PDF” → Salvează (D-69).
