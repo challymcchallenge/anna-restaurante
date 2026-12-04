@@ -1,9 +1,10 @@
 # Starea proiectului și predarea către sesiunea următoare
 
-Trattoria da Vittoria · 25.11.2026 (actualizat la sfârșitul F5, sesiunea 1, D-78; completat pe 04.12.2026 cu D-83 și D-84) · scris la cererea lui Alin, ca sesiunea nouă să pornească din fișiere, nu din memoria conversației.
+Trattoria da Vittoria · 25.11.2026 (actualizat la sfârșitul F5, sesiunea 1, D-78; completat pe 04.12.2026 cu D-83, D-84 și D-85) · scris la cererea lui Alin, ca sesiunea nouă să pornească din fișiere, nu din memoria conversației.
 
 ## Concluzia
 
+- **04.12.2026 (D-84, D-85): PR 2 și PR 3 îmbinate pe `main`** (squash, la cererea lui Alin). D-84: `pnpm lint` 0 erori. D-85: seed-ul aplică `collections` înaintea `lists`, deci o bază creată de la zero primește și `/valori-nutritionale` (testul `f3-pasul-10` trecea doar pe baze evoluate). **Teste: 175/175** (38 de fișiere), tsc 0 erori, lint 0 erori. Toate cele trei decizii din 04.12.2026 (D-83, D-84, D-85) sunt pe `main`; ramurile `biztech/vigilant-darwin-4gdj1b` și `biztech/determined-fermat-8c6czs` pot fi șterse.
 - **04.12.2026 (D-83):** captura din panoul Vercel arăta „Niciun restaurant configurat”: restaurantul se găsea doar prin potrivire exactă a adresei. Acum „Adrese pe care se servește site-ul” acceptă `*.vercel.app`; pe producție Trattoria are `www.davittoria.ro`, `davittoria.ro`, `*.vercel.app`. **Codul: ramura `biztech/determined-planck-noqy8w` (PR 1), împins pe `main` cu „go” de la Alin.** Alin a pus domeniile în Vercel; `davittoria.ro` → 308 → `www.davittoria.ro`, canonic `www` (G16-1, „go”); DNS-ul nu e mutat. Mediul local al acestei sesiuni: bază nouă, seed aplicat; pe ea `f3-pasul-10` pică și fără D-83 (de cercetat).
 - **F5, sesiunea 1 e gata și pe producție (D-78).** Rămâne **sesiunea 2**: emailurile prin Resend, domeniul, lansarea (GATE 5). Raportul: `docs/f5/2026_11_25_Trattoria_F5_Sesiunea1.md`.
 - Sesiunea 1: date structurate (Restaurant cu premiul, WebSite, serile ca Event), sitemap pe limbi (77 de adrese), Open Graph propriu pe fiecare pagină, redirecționările de pe davittoria.ro (16 adrese citite), ștergerea automată a cererilor (12 luni, pornită: `CRON_SECRET` pus de Alin, verificat 401), auditul de finisare 16 → 18/20, ghidul editorului, checklist-ul de lansare. **Proba de navigare prin linkuri pe producție: 2.288 de clicuri în 7 limbi, 0 greșite.**
@@ -22,8 +23,8 @@ Trattoria da Vittoria · 25.11.2026 (actualizat la sfârșitul F5, sesiunea 1, D
 |---|---|
 | Site (producție) | https://anna-restaurante-alinlabau-9308s-projects.vercel.app |
 | Panou | https://anna-restaurante-alinlabau-9308s-projects.vercel.app/admin |
-| Cod | GitHub `challymcchallenge/anna-restaurante`, ramura `main` (D-08); sesiunea D-83: `biztech/determined-planck-noqy8w` (PR în draft); sesiunea D-84 (lint): `biztech/vigilant-darwin-4gdj1b` (PR 2 în draft); sesiunile anterioare: `biztech/dazzling-rubin-m26pdx` |
-| Deciziile | `docs/DECISIONS.md` (ultima: D-84) |
+| Cod | GitHub `challymcchallenge/anna-restaurante`, ramura `main` (D-08); sesiunea D-83: `biztech/determined-planck-noqy8w` (PR #1, pe `main`); sesiunea D-84 (lint): `biztech/vigilant-darwin-4gdj1b` (PR #2, îmbinat pe `main` la 03:51 UTC); sesiunea D-85 (seed): `biztech/determined-fermat-8c6czs` (PR #3, îmbinat pe `main` pe 04.12.2026); sesiunile anterioare: `biztech/dazzling-rubin-m26pdx` |
+| Deciziile | `docs/DECISIONS.md` (ultima: D-85) |
 | Întrebări deschise | `docs/OPEN-QUESTIONS.md` (G16-1 rezolvată: `www` canonic; rămân cele vechi, pentru Alin) |
 | Ce lipsește de la Alin | `docs/materiale-necesare.md`, secțiunea „Ce așteaptă de la Alin” de mai jos |
 | Ultima migrație | `20261125_134155_f5_requests_retention` |
@@ -55,7 +56,7 @@ Vercel: proiectul `prj_fUZFnSKhbgQ253uFVnheAfPFswnR`, echipa `team_lDyFQlTkuMOZx
 
 ## Ce așteaptă de la Alin
 
-**04.12.2026, D-83:** PR 1 împins pe `main` cu „go”; de verificat după publicare: https://anna-restaurante.vercel.app și captura din panoul Vercel arată site-ul. G16-1 răspuns („go”): `www` canonic. PR 2 (lint, D-84) și PR 3 (seed, D-85) aduse la zi de Claude, de îmbinat de Alin, în ordine.
+**04.12.2026, D-83:** PR 1 împins pe `main` cu „go” și publicat (03:25 UTC). **Verificat pe producție:** `anna-restaurante.vercel.app`, aliasul echipei, aliasul `git-main` și adresa publicării (`anna-restaurante-fq6rogdz6-…`, cea folosită de captura din panoul Vercel) arată site-ul: titlul „Trattoria da Vittoria · The Best Restaurant in Town”, 0 apariții ale paginii „Niciun restaurant configurat”. G16-1 răspuns („go”): `www` canonic. **PR 2 (lint, D-84) și PR 3 (seed, D-85) aduse la zi de Claude**, cu numerele noi și conflictele rezolvate; PR 3 conține și PR 2. **Îmbinate pe `main` pe 04.12.2026:** PR 2 (squash, 03:51 UTC), apoi PR 3 (squash, la cererea lui Alin, după ce `main` a fost îmbinat în ramură de două ori și suita a trecut 175/175). Publicarea pe producție rulează seed-ul, care nu schimbă nimic acolo (toate cheile sunt în jurnal).
 
 0. **Din F5 (noi):** parantezele drepte din Cookies și Confidențialitate, la jurist (D-80); opțional „Nivel de preț (pentru Google)” în Setări → Integrări. Lista completă, în ordine: `docs/2026_11_25_Trattoria_Checklist_Lansare.md`.
 1. **PDF-ul listei de vinuri:** Biblioteca media → Creează → „Ce încarci?” → „Document PDF” → „Alege și convertește” → Salvează; apoi Pagina Acasă → Vinuri → „Lista de vinuri în PDF” → Salvează (D-69).
@@ -91,7 +92,8 @@ Alin are multe fotografii într-un dosar local și încărcarea una câte una du
 ## Note tehnice pentru sesiunea nouă
 
 - **Local:** Postgres 16 în container. Dacă serverul nu pornește cu `ECONNREFUSED 5432`: `pg_ctlcluster 16 main start`. Apoi `pnpm dev` (port 3000). Valorile din `.env.local` nu se citesc și nu se afișează; pentru date se folosesc scripturi temporare `pnpm payload run scripts/tmp-x.ts`, șterse după. Local, fișierele media stau pe disc (`media/`), nu în Supabase.
-- **Verificări:** `pnpm exec tsc --noEmit`, `pnpm lint` (0 erori; avertismentele sunt vechi; scripturile `.cjs` din `scripts/` sunt scutite de `no-require-imports` prin `eslint.config.mjs`, D-84), `pnpm vitest run --config ./vitest.config.mts` (138/138), `pnpm build`.
+- **Verificări:** `pnpm exec tsc --noEmit`, `pnpm lint` (0 erori; avertismentele sunt vechi; scripturile `.cjs` din `scripts/` sunt scutite de `no-require-imports` prin `eslint.config.mjs`, D-84), `pnpm vitest run --config ./vitest.config.mts` (175/175, 38 de fișiere, pe o bază locală nouă, 04.12.2026), `pnpm build`.
+- **Seed-ul pe o bază nouă (D-85, 04.12.2026):** `collections` se aplică înaintea `lists`. Până la D-85 era invers, iar pe o bază creată de la zero lista F5 de redirecționări umplea colecția și `applyOnce` sărea `/valori-nutritionale` (testul `f3-pasul-10` pica). Dacă un test de seed pică doar pe o bază nouă, compară raportul `[seed]` cu cel de pe producție: o cheie de colecție care lipsește din raport, dar apare în `starterContentLog`, înseamnă colecție notată fără să fie creată.
 - **Build de producție local:** `pnpm build && npx next start -p 3100`. Atenție: **rutarea Vercel diferă de `next start`** (sufixele `.rsc` / `.segments`, D-72). Ordinea exactă a rutelor primită de Vercel se vede cu un adaptor de diagnostic: un modul cu `onBuildComplete(ctx)` care scrie `ctx.routing` într-un fișier, rulat cu `NEXT_ADAPTER_PATH=<modul> pnpm build`.
 - **Next 16 în dev:** dacă paginile arată date vechi, oprește serverul și șterge `.next/dev/cache/fetch-cache`. Scripturile `payload run` nu pot goli cache-ul Next (`revalidateTag` merge doar într-o cerere Next).
 - **Contrast:** `node scripts/f2/contrast-measure.mjs <url> <etichetă> <out.json>`; medalionul din antet dă rezultate false la derulare, se repetă cu `.site-header` ascuns (D-62). Pentru textul de pe copertă (D-70): fundalul fotografiat cu textul ascuns, pe fiecare cadru, percentila 95 a luminozității din spatele textului.
@@ -109,7 +111,7 @@ Alin are multe fotografii într-un dosar local și încărcarea una câte una du
 - **Miniaturile din panou (D-81):** în `src/app/(payload)/custom.scss`, variabilele `--media-thumb-*`. Pentru o probă locală în panou: Postgres local pornit (`pg_ctlcluster 16 main start`; după o repornire a containerului se oprește), un administrator de probă creat cu un script `payload run`, fotografii puse în `media/` și în bază cu `payload.db.create` (ocolește conversia), toate șterse după.
 - **Salturile la secțiuni:** `HeaderController.tsx` → `goToSection()` + `.cv-all` în `styles.css` (secțiunile au `content-visibility: auto`).
 - **Probele de pe producție** (scripturi în scratchpad, de refăcut la nevoie): navigarea prin linkuri (clic JS pe fiecare `a[href]` intern, compară titlul și h1 cu încărcarea directă), salturile din meniul de pe telefon (iPhone 13, atingeri), contrastul copertei cadru cu cadru (slideshow oprit din butonul de pauză, text ascuns, percentila 95), lățimile 360–1920 cu depășiri, ținte, `alt`, focus și cookies.
-- **Mediul local nou:** containerul nu avea `.env.local` și nici bază: rol și bază Postgres `anna` create local, `.env.local` cu valori locale (fără nimic de pe producție), apoi `pnpm payload migrate` și `pnpm payload run scripts/local-tenant.ts`.
+- **Mediul local nou:** containerul nu avea `.env.local` și nici bază: rol și bază Postgres `anna` create local, `.env.local` cu valori locale (fără nimic de pe producție), apoi `pnpm payload migrate` și `pnpm payload run scripts/local-tenant.ts`. Refăcut de la zero pe 04.12.2026 (D-85): 18 migrații, seed-ul raportează `redirects: 1` și `redirects:lista: 12`, suita 175/175 (după D-83, D-84 și D-85 la un loc).
 
 ## Note tehnice F4
 
@@ -121,7 +123,7 @@ Alin are multe fotografii într-un dosar local și încărcarea una câte una du
 
 Textul de lipit la începutul sesiunii:
 
-> Continuăm proiectul Trattoria da Vittoria. Citește întâi `CLAUDE.md`, apoi `docs/2026_11_25_Trattoria_Stare_Proiect.md`, `docs/DECISIONS.md` (până la D-84), `docs/OPEN-QUESTIONS.md`, `docs/PLAN.md` (Faza 5), `docs/f5/2026_11_25_Trattoria_F5_Sesiunea1.md` și `docs/2026_11_25_Trattoria_Checklist_Lansare.md`. [Pornește F5, sesiunea 2 (Resend și domeniul) / altă cerere]
+> Continuăm proiectul Trattoria da Vittoria. Citește întâi `CLAUDE.md`, apoi `docs/2026_11_25_Trattoria_Stare_Proiect.md`, `docs/DECISIONS.md` (până la D-85), `docs/OPEN-QUESTIONS.md`, `docs/PLAN.md` (Faza 5), `docs/f5/2026_11_25_Trattoria_F5_Sesiunea1.md` și `docs/2026_11_25_Trattoria_Checklist_Lansare.md`. [Pornește F5, sesiunea 2 (Resend și domeniul) / altă cerere]
 
 ---
 
