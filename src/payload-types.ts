@@ -479,7 +479,7 @@ export interface Tenant {
    */
   domain?: string | null;
   /**
-   * Numele de gazdă, fără https:// și fără cale. Exemplu: anna-restaurante-xyz.vercel.app
+   * Numele de gazdă, fără https:// și fără cale: davittoria.ro, www.davittoria.ro. „*.vercel.app” acoperă toate adresele Vercel ale proiectului (adresa fiecărei publicări, previzualizările, anna-restaurante.vercel.app).
    */
   hosts?:
     | {
