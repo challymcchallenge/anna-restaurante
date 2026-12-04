@@ -15,6 +15,12 @@ export const testEditor = {
   password: crypto.randomBytes(12).toString('base64url'),
 }
 
+/** Editor căruia Administratorul nu i-a atribuit încă niciun restaurant (cazul din 04.12.2026). */
+export const testEditorWithoutTenant = {
+  email: `editor.fara.restaurant.e2e.${process.pid}@example.test`,
+  password: crypto.randomBytes(12).toString('base64url'),
+}
+
 async function recreate(data: Record<string, unknown> & { email: string }) {
   const payload = await getPayload({ config })
   await payload.delete({ collection: 'users', where: { email: { equals: data.email } } })
@@ -33,10 +39,15 @@ export async function seedTestEditor(): Promise<void> {
   await recreate({ ...testEditor, name: 'Editor E2E', role: 'editor', tenants: [{ tenant: docs[0].id }] })
 }
 
+/** Editor fără niciun restaurant atribuit. */
+export async function seedTestEditorWithoutTenant(): Promise<void> {
+  await recreate({ ...testEditorWithoutTenant, name: 'Editor fără restaurant E2E', role: 'editor', tenants: [] })
+}
+
 export async function cleanupTestUser(): Promise<void> {
   const payload = await getPayload({ config })
   await payload.delete({
     collection: 'users',
-    where: { email: { in: [testUser.email, testEditor.email] } },
+    where: { email: { in: [testUser.email, testEditor.email, testEditorWithoutTenant.email] } },
   })
 }
