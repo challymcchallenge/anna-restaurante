@@ -21,7 +21,7 @@
 |---|---|---|---|
 | B1 | **`CRON_SECRET`** în Vercel (Production, Sensitive): pornește ștergerea zilnică a cererilor mai vechi de 12 luni | Alin | **gata** (25.11.2026; verificat: adresa răspunde 401 fără cod, înainte 404) |
 | B2 | **Curățenia importului (D-75):** `MEDIA_IMPORT_TOKEN` șters din Vercel (adresa răspunde apoi 404), secretul „Cod import galerie Trattoria” șters din mediul ANNA-Restaurante, folderul Drive pe „Restricted” | Alin | amânat la cererea lui Alin |
-| B3 | **Resend:** domeniul de trimitere verificat în DNS, `RESEND_API_KEY`, `EMAIL_FROM`; emailurile pentru toate formularele (ADR-009); fotografia bonului la sesizări ca atașament (G6-3) | Alin (DNS, cheie) + Claude (cod) | **codul gata (D-86, 04.12.2026)**; rămân: domeniul `davittoria.ro` în Resend + DNS (G17-2), cheia și `EMAIL_FROM` în Vercel (G17-3), republicare |
+| B3 | **Resend:** domeniul de trimitere verificat în DNS, `RESEND_API_KEY`, `EMAIL_FROM`; emailurile pentru toate formularele (ADR-009); fotografia bonului la sesizări ca atașament (G6-3) | Alin (DNS, cheie) + Claude (cod) | **codul gata (D-86, 04.12.2026) și pe producție (PR 4, `976cf10`, 15:38 UTC; migrația rulată)**; pașii: `docs/f5/2026_12_04_Trattoria_Resend_Pasi.md`; rămân: domeniul `davittoria.ro` în Resend + DNS (G17-2), cheia și `EMAIL_FROM` în Vercel (G17-3), republicare |
 | B4 | **Un email real primit** la `rezervari@hotelanna.ro` și la fiecare destinatar (D-51); planul gratuit Resend: 100 de emailuri pe zi, fiecare copie se numără (G17-4: ~14 cereri pe zi) | Claude + Alin | după B3 |
 
 ## C. Ziua lansării (domeniul)
