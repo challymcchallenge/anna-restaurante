@@ -60,8 +60,8 @@ const requestSubject = (value: string, label: string): Field => ({
     emailList({
       name: 'recipients',
       label: 'Destinatari',
-      max: 5,
-      description: 'Cel mult 5. Obligatoriu când subiectul e activ.',
+      max: 8,
+      description: 'Cel mult 8. Obligatoriu când subiectul e activ. Fiecare adresă (și fiecare copie) consumă un email din planul Resend.',
       validate: ((value: unknown, args: any) =>
         args?.siblingData?.active && (!Array.isArray(value) || value.length === 0)
           ? 'Adaugă cel puțin un destinatar sau oprește subiectul.'
