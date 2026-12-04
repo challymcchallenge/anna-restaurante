@@ -28,14 +28,14 @@
 
 | # | Ce | Cine |
 |---|---|---|
-| C1 | Domeniul `davittoria.ro` (și `www`) adăugat în proiectul Vercel; DNS mutat de pe vechiul hosting; `www` → `davittoria.ro` | Alin + Claude |
-| C2 | Panou → Restaurante → Trattoria → „Adrese pe care se servește site-ul”: `davittoria.ro`, `www.davittoria.ro` | Claude |
+| C1 | Domeniul `davittoria.ro` (și `www`) adăugat în proiectul Vercel; DNS mutat de pe vechiul hosting; `davittoria.ro` → 308 → `www.davittoria.ro` (adresa canonică e `www`, G16-1, GO de la Alin pe 04.12.2026). **04.12.2026:** domeniile și redirecționarea sunt în Vercel (Alin); DNS-ul încă nu e mutat (Vercel: „misconfigured”) | Alin + Claude |
+| C2 | Panou → Restaurante → Trattoria → „Adrese pe care se servește site-ul”: `davittoria.ro`, `www.davittoria.ro`. **Gata (D-83, 04.12.2026)**, plus `*.vercel.app` pentru adresele Vercel ale proiectului | Claude |
 | C3 | **`ALLOW_INDEXING=true`** în Vercel (Production), apoi republicare. Verificat: fără `noindex` pe domeniu, `robots.txt` cu `Allow` și `Sitemap`, adresa `*.vercel.app` rămâne neindexată | Alin + Claude |
 | C4 | **Redirecționările** de pe adresele vechi, probate pe domeniu (16 adrese, `docs/f5/2026_11_25_Trattoria_Adrese_vechi.md`) | Claude |
 | C5 | **ialoc pe domeniul final:** fereastra, rezervarea cu data serii; domeniul permis în configurarea widgetului (https://v2.ialoc.ro/widget-setup/4385), dacă ialoc o cere | Claude + Alin |
 | C6 | **Lighthouse mobil pe domeniu:** `/`, `/en`, `/zh` (G11-3); ținte ≥ 85 / ≥ 95 | Claude |
 | C7 | Toate formularele probate cap-coadă, cu emailul primit | Claude + Alin |
-| C8 | **Google:** Rich Results Test pe `/` (Restaurant) și `/petreceri` (Event); Search Console cu domeniul și sitemap-ul `https://davittoria.ro/sitemap.xml`; Google Business Profile cu adresa site-ului | Alin + Claude |
+| C8 | **Google:** Rich Results Test pe `/` (Restaurant) și `/petreceri` (Event); Search Console cu domeniul și sitemap-ul `https://www.davittoria.ro/sitemap.xml` (canonic `www`, G16-1); Google Business Profile cu adresa site-ului | Alin + Claude |
 | C9 | **Statistici (D-79):** Google Analytics cu banner, eticheta `GT-NCLXCCBJ` a site-ului vechi; pornește singur pe domeniu. De verificat pe domeniu: 0 cereri către Google înainte de „Accept”, apoi pagina vizualizată în Google Analytics (Rapoarte → În timp real) și numele cookie-ului `_ga_<ID>` trecut în politica de cookies | Claude + Alin |
 | C10 | Vechiul hosting oprit abia după ce DNS-ul s-a propagat și redirecționările merg | Alin |
 
