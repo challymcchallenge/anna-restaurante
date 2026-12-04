@@ -4,15 +4,16 @@
 
 **Unde suntem:** codul emailurilor e pe producție (`main` `976cf10`, publicat 04.12.2026 15:38 UTC). Fără cheie, fiecare cerere se salvează în panou, dar emailul nu pleacă: la cerere scrie „Eroare la trimitere: RESEND_API_KEY lipsește…”. Jurnalul build-ului de producție o confirmă („No email adapter provided”). Contul Resend are azi 2 domenii verificate din cele 3 ale planului gratuit (`biztech.ro`, `k9friends.ro`, ambele `eu-west-1`); `davittoria.ro` ia ultimul loc. Zona DNS `davittoria.ro` de pe Vercel are 2 ALIAS + 3 CAA și **niciun MX sau TXT**.
 
-## Stare la 04.12.2026, 16:10 UTC (D-87)
+## Stare la 04.12.2026, 16:25 UTC (D-87)
 
 | Pas | Stare |
 |---|---|
 | 0 | **Închis:** Alin: „Nu existau căsuțe”. |
 | 1–3 | **Făcute de Claude, cu alt domeniu:** rădăcina `davittoria.ro` e înregistrată în **alt cont Resend** (adăugarea: `403 … has been registered already`; revendicarea: `… not available to claim`). La „A acum și B în paralel”: **`mail.davittoria.ro`** creat în Resend (`eu-west-1`) și **verificat la 16:07 UTC**; 4 înregistrări Resend + DMARC puse în DNS-ul Vercel (lista mai jos). |
-| 4–5 | **La Alin.** `EMAIL_FROM` = **`rezervari@mail.davittoria.ro`** (nu `@davittoria.ro`, altfel Resend răspunde 403). Cheia: Sending access, Domain `mail.davittoria.ro`. |
-| 6 | Claude republică la mesajul „variabilele sunt puse”. |
-| 7–8 | După 6. |
+| 4–5 | **Făcute de Alin (16:18 UTC):** `RESEND_API_KEY` și `EMAIL_FROM` există în Vercel (Production + Preview, Sensitive). Valorile nu se pot citi din Vercel, deci `EMAIL_FROM` (= `rezervari@mail.davittoria.ro`) se confirmă la pasul 7, pe cerere („Email trimis” sau textul erorii). |
+| 6 | **Făcută (16:21 UTC):** la „Variabilele sunt puse, republică”, republicarea `dpl_4KzdNVKFGmx5MeNLCjxunHmGzoeC` (redeploy al `976cf10`, fără cache) e READY pe `www.davittoria.ro` și `davittoria.ro`; migrația: nimic nou; **jurnalul build-ului nu mai arată „No email adapter provided”**, deci adaptorul Resend e activ. |
+| 7 | **Așteaptă „go”-ul lui Alin.** Destinatarii din panou sunt adrese reale: 5 destinatari + 2 în copie pe fiecare subiect (3 în copie la cazare), deci proba (o sesizare cu fotografie + o întrebare, marcate „PROBĂ · de șters”) ar ajunge la echipă. Alin fie anunță echipa și scrie „go”, fie pune temporar doar adresa lui la Sesizare și Întrebare în https://www.davittoria.ro/admin → Setări restaurant → Cereri și emailuri, apoi „go”; după probă, Claude șterge cererile de probă și Alin pune destinatarii la loc. |
+| 8 | După 7. |
 | B | Recuperarea rădăcinii: vezi G17-7 și textul pentru suport, mai jos. |
 
 Înregistrările puse de Claude în https://vercel.com/alinlabau-9308s-projects/~/domains/davittoria.ro (toate TTL 60, verificate și prin Google DNS):
