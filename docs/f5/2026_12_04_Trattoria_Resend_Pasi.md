@@ -4,7 +4,7 @@
 
 **Unde suntem:** codul emailurilor e pe producție (`main` `976cf10`, publicat 04.12.2026 15:38 UTC). Fără cheie, fiecare cerere se salvează în panou, dar emailul nu pleacă: la cerere scrie „Eroare la trimitere: RESEND_API_KEY lipsește…”. Jurnalul build-ului de producție o confirmă („No email adapter provided”). Contul Resend are azi 2 domenii verificate din cele 3 ale planului gratuit (`biztech.ro`, `k9friends.ro`, ambele `eu-west-1`); `davittoria.ro` ia ultimul loc. Zona DNS `davittoria.ro` de pe Vercel are 2 ALIAS + 3 CAA și **niciun MX sau TXT**.
 
-## Stare la 04.12.2026, 16:25 UTC (D-87)
+## Stare la 04.12.2026, 17:10 UTC (D-87)
 
 | Pas | Stare |
 |---|---|
@@ -12,9 +12,9 @@
 | 1–3 | **Făcute de Claude, cu alt domeniu:** rădăcina `davittoria.ro` e înregistrată în **alt cont Resend** (adăugarea: `403 … has been registered already`; revendicarea: `… not available to claim`). La „A acum și B în paralel”: **`mail.davittoria.ro`** creat în Resend (`eu-west-1`) și **verificat la 16:07 UTC**; 4 înregistrări Resend + DMARC puse în DNS-ul Vercel (lista mai jos). |
 | 4–5 | **Făcute de Alin (16:18 UTC):** `RESEND_API_KEY` și `EMAIL_FROM` există în Vercel (Production + Preview, Sensitive). Valorile nu se pot citi din Vercel, deci `EMAIL_FROM` (= `rezervari@mail.davittoria.ro`) se confirmă la pasul 7, pe cerere („Email trimis” sau textul erorii). |
 | 6 | **Făcută (16:21 UTC):** la „Variabilele sunt puse, republică”, republicarea `dpl_4KzdNVKFGmx5MeNLCjxunHmGzoeC` (redeploy al `976cf10`, fără cache) e READY pe `www.davittoria.ro` și `davittoria.ro`; migrația: nimic nou; **jurnalul build-ului nu mai arată „No email adapter provided”**, deci adaptorul Resend e activ. |
-| 7 | **Așteaptă „go”-ul lui Alin.** Destinatarii din panou sunt adrese reale: 5 destinatari + 2 în copie pe fiecare subiect (3 în copie la cazare), deci proba (o sesizare cu fotografie + o întrebare, marcate „PROBĂ · de șters”) ar ajunge la echipă. Alin fie anunță echipa și scrie „go”, fie pune temporar doar adresa lui la Sesizare și Întrebare în https://www.davittoria.ro/admin → Setări restaurant → Cereri și emailuri, apoi „go”; după probă, Claude șterge cererile de probă și Alin pune destinatarii la loc. |
-| 8 | După 7. |
-| B | Recuperarea rădăcinii: vezi G17-7 și textul pentru suport, mai jos. |
+| 7 | **Făcută (16:59 UTC, „go echipă”):** **Proba B4/C7 (04.12.2026, 16:59 UTC, la „go echipă”): 2 cereri de pe `www.davittoria.ro`, 2 emailuri livrate.** Sesizare cu fotografia bonului (JPEG 3,90 MB → 0,7 MB în browser; cererea 2) și Întrebare (cererea 3): pe amândouă „Email trimis”, fără eroare; Resend: `delivered` în < 1 s, de la `Trattoria da Vittoria <rezervari@mail.davittoria.ro>` (deci `EMAIL_FROM` e corect), către cei 5 destinatari + 2 în copie din panou, „Răspunde” către vizitator, atașamentul `bon-proba.jpg` menționat în corp și atașat, linkul către cerere în panou. Consum Resend: 14/100 pe zi (2 cereri × 7 adrese). Cele 2 cereri de probă (marcate „PROBĂ B4 · de șters”) sunt încă în panou, la Cereri primite: ștergerea din SQL a cerut o confirmare care n-a venit; se șterg din panou sau de Claude la „go”. |
+| 8 | G17-4 rămâne la Alin: pe planul gratuit, 100 de emailuri pe zi = ~14 cereri pe zi la 7 adrese pe cerere. |
+| B | Recuperarea rădăcinii: vezi G17-7 și textul pentru suport, mai jos. **G17-7 lămurită (Alin: „Nu am pus eu înregistrările Resend”):** cele 3 înregistrări pentru rădăcină au fost create la 16:00:42 UTC, în aceeași secundă cu apelul `create-domain davittoria.ro` al lui Claude (16:00:43 UTC, cel refuzat cu 403), deci le-a scris integrarea Resend ↔ Vercel din contul lui Alin în timpul acelui apel, nu o persoană. Nu servesc la nimic (domeniul n-a fost creat în contul lui Alin) și publică o cheie DKIM de origine neclară → **propunere: ștergerea lor** (Claude, la „go”). |
 
 Înregistrările puse de Claude în https://vercel.com/alinlabau-9308s-projects/~/domains/davittoria.ro (toate TTL 60, verificate și prin Google DNS):
 
