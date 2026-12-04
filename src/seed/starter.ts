@@ -66,7 +66,7 @@ type SeedFile = {
    * Se aplică o singură dată pe versiune (jurnalul `list:<colecție>:<versiune>`): șterge doar
    * elementele bifate „Provizoriu” (exemplele de pornire), apoi adaugă rândurile care nu există deja
    * (potrivire pe câmpurile din `matchOn`). Ce a adăugat Administratorul nu se atinge.
-   * Se aplică după `collections` (D-83): pe un restaurant nou, întâi conținutul de pornire, apoi listele.
+   * Se aplică după `collections` (D-85): pe un restaurant nou, întâi conținutul de pornire, apoi listele.
    */
   lists?: {
     collection: CollectionSlug
@@ -437,7 +437,7 @@ export async function seedStarterContent({
       await applyOnce(collection, items)
     }
 
-    // Listele versionate vin după colecții (D-83): pe un restaurant nou, întâi conținutul de pornire,
+    // Listele versionate vin după colecții (D-85): pe un restaurant nou, întâi conținutul de pornire,
     // apoi adăugirile, în ordinea în care s-au întâmplat pe producție. Invers, lista umplea colecția și
     // `applyOnce` o sărea ca „ne-goală” (lipsea /valori-nutritionale).
     for (const list of seed.lists ?? []) {

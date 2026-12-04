@@ -2,6 +2,20 @@ import type { CollectionConfig } from 'payload'
 
 import { adminOnly, authenticated, hiddenForEditors } from '../access/roles'
 
+/** `*.` opțional, apoi etichete de litere mici, cifre și cratime, despărțite prin puncte. */
+const HOST_PATTERN = /^(\*\.)?[a-z0-9]+(-[a-z0-9]+)*(\.[a-z0-9]+(-[a-z0-9]+)*)*$/
+
+/** Curăță ce se lipește din bara browserului: https://, calea, portul, spațiile, majusculele. */
+const normalizeHost = (value: unknown): unknown => {
+  if (typeof value !== 'string') return value
+  return value
+    .trim()
+    .toLowerCase()
+    .replace(/^[a-z]+:\/\//, '')
+    .split('/')[0]
+    .split(':')[0]
+}
+
 /**
  * Restaurante (content-model G1, ADR-002). Fiecare restaurant este un tenant.
  * Identitatea, contactul și integrările (R1–R4) stau în colecția „Setări restaurant”.
@@ -55,16 +69,28 @@ export const Tenants: CollectionConfig = {
       },
     },
     {
-      // [PRESUPUNERE] Lista de adrese pe care se servește site-ul restaurantului:
-      // adresa temporară Vercel acum, domeniul (și www) după lansare.
+      // Lista de adrese pe care se servește site-ul restaurantului: domeniul (și www) și adresele
+      // Vercel. D-83: `*.vercel.app` acoperă adresa fiecărei publicări și previzualizările
+      // (`src/lib/tenant.ts`); o adresă exactă a altui restaurant câștigă în fața celei cu `*.`.
       name: 'hosts',
       label: 'Adrese pe care se servește site-ul',
       type: 'array',
       admin: {
         description:
-          'Numele de gazdă, fără https:// și fără cale. Exemplu: anna-restaurante-xyz.vercel.app',
+          'Numele de gazdă, fără https:// și fără cale: davittoria.ro, www.davittoria.ro. ' +
+          '„*.vercel.app” acoperă toate adresele Vercel ale proiectului (adresa fiecărei publicări, previzualizările, anna-restaurante.vercel.app).',
       },
-      fields: [{ name: 'host', label: 'Adresă', type: 'text', required: true }],
+      fields: [
+        {
+          name: 'host',
+          label: 'Adresă',
+          type: 'text',
+          required: true,
+          hooks: { beforeValidate: [({ value }) => normalizeHost(value)] },
+          validate: (value: string | null | undefined) =>
+            !value || HOST_PATTERN.test(value) || 'Nume de gazdă: litere mici, cifre, cratime și puncte; opțional „*.” la început.',
+        },
+      ],
     },
     {
       name: 'allowIndexing',

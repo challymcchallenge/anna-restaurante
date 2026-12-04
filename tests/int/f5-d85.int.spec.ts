@@ -10,7 +10,7 @@ import config from '@/payload.config'
 import { seedStarterContent } from '@/seed/starter'
 
 /**
- * D-83: pe un restaurant nou, conținutul de pornire (`collections`) se aplică înaintea listelor
+ * D-85: pe un restaurant nou, conținutul de pornire (`collections`) se aplică înaintea listelor
  * versionate (`lists`), în ordinea în care s-au întâmplat și pe producție. Înainte, lista F5 de
  * redirecționări umplea colecția întâi, iar `applyOnce` sărea `/valori-nutritionale` („colecția nu e
  * goală”) și nota totuși colecția în jurnal. Restaurant de probă și folder de seed temporar, șterse la final.
@@ -20,7 +20,7 @@ let payload: Payload
 let tenantId: number
 let dir: string
 
-describe('D-83 · ordinea seed-ului pe un restaurant nou', () => {
+describe('D-85 · ordinea seed-ului pe un restaurant nou', () => {
   beforeAll(async () => {
     payload = await getPayload({ config: await config })
     const { docs } = await payload.find({ collection: 'tenants', where: { slug: { equals: slug } }, limit: 1 })

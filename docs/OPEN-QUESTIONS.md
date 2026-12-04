@@ -162,3 +162,9 @@ Niciuna nu blochează faza 0. Coloana „Până la” arată faza înaintea căr
 | # | Întrebare | Când trebuie | Cine răspunde |
 |---|---|---|---|
 | ~~G15-1~~ | ~~Paginile Cookies și Confidențialitate cu textele Riviera Events~~ — **rezolvat: D-80** (înlocuite cu varianta pentru Trattoria, „Provizoriu” până completează juristul) | — | — |
+
+## Întrebări noi după D-83 (04.12.2026)
+
+| # | Întrebare | Când trebuie | Cine răspunde |
+|---|---|---|---|
+| ~~G16-1~~ | ~~Adresa canonică a domeniului: `davittoria.ro` → `www.davittoria.ro` (308) sau invers?~~ — **rezolvat: D-83** („go” de la Alin, 04.12.2026): `www.davittoria.ro` rămâne canonic (site-ul vechi era pe `www`, D-79); C1 și C8 actualizate. [PRESUPUNERE] „go” a fost dat la întreaga propunere, inclusiv la această întrebare; dacă nu, se schimbă doar redirecționarea din Vercel și C1/C8. | — | — |
