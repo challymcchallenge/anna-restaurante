@@ -4,6 +4,35 @@
 
 **Unde suntem:** codul emailurilor e pe producție (`main` `976cf10`, publicat 04.12.2026 15:38 UTC). Fără cheie, fiecare cerere se salvează în panou, dar emailul nu pleacă: la cerere scrie „Eroare la trimitere: RESEND_API_KEY lipsește…”. Jurnalul build-ului de producție o confirmă („No email adapter provided”). Contul Resend are azi 2 domenii verificate din cele 3 ale planului gratuit (`biztech.ro`, `k9friends.ro`, ambele `eu-west-1`); `davittoria.ro` ia ultimul loc. Zona DNS `davittoria.ro` de pe Vercel are 2 ALIAS + 3 CAA și **niciun MX sau TXT**.
 
+## Stare la 04.12.2026, 16:10 UTC (D-87)
+
+| Pas | Stare |
+|---|---|
+| 0 | **Închis:** Alin: „Nu existau căsuțe”. |
+| 1–3 | **Făcute de Claude, cu alt domeniu:** rădăcina `davittoria.ro` e înregistrată în **alt cont Resend** (adăugarea: `403 … has been registered already`; revendicarea: `… not available to claim`). La „A acum și B în paralel”: **`mail.davittoria.ro`** creat în Resend (`eu-west-1`) și **verificat la 16:07 UTC**; 4 înregistrări Resend + DMARC puse în DNS-ul Vercel (lista mai jos). |
+| 4–5 | **La Alin.** `EMAIL_FROM` = **`rezervari@mail.davittoria.ro`** (nu `@davittoria.ro`, altfel Resend răspunde 403). Cheia: Sending access, Domain `mail.davittoria.ro`. |
+| 6 | Claude republică la mesajul „variabilele sunt puse”. |
+| 7–8 | După 6. |
+| B | Recuperarea rădăcinii: vezi G17-7 și textul pentru suport, mai jos. |
+
+Înregistrările puse de Claude în https://vercel.com/alinlabau-9308s-projects/~/domains/davittoria.ro (toate TTL 60, verificate și prin Google DNS):
+
+| Tip | Name | Valoare |
+|---|---|---|
+| TXT | `resend._domainkey.mail` | `p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCr7cCeM1bNC+…` (DKIM, cheia afișată de Resend) |
+| MX | `send.mail` | `feedback-smtp.eu-west-1.amazonses.com`, prioritate 10 |
+| TXT | `send.mail` | `v=spf1 include:amazonses.com ~all` |
+| CNAME | `rsend.mail` | `send.forge.rmta.net` |
+| TXT | `_dmarc` | `v=DMARC1; p=none;` (doar monitorizare; pe rădăcină, acoperă și subdomeniile) |
+
+În zonă mai există 3 înregistrări Resend pentru rădăcină, apărute la 16:00:42 UTC, **nepuse de Claude** (TXT `resend._domainkey`, CNAME `send` și `rsend` → `forge.rmta.net`, TTL 3600). Nu se bat cu cele de mai sus; de lămurit cine le-a pus (G17-7).
+
+### Calea B: textul pentru suportul Resend (de trimis de Alin, din contul lui)
+
+Subject: `Domain davittoria.ro held by another account – release request`
+
+> Hello, I own the domain davittoria.ro (DNS hosted on Vercel, nameservers ns1/ns2.vercel-dns.com; I can add any TXT record you need as proof). Adding it to my team fails with "The davittoria.ro domain has been registered already", and the claim flow answers "not available to claim". The previous website agency no longer works on this domain and the DNS zone contains none of their Resend records. Could you release davittoria.ro so I can add and verify it in my team? Thank you.
+
 ## Pe scurt
 
 | Pas | Ce | Cine | Unde |
@@ -13,7 +42,7 @@
 | 2 | Cele 3–4 înregistrări DNS | Alin, sau Claude la „go” | https://vercel.com/alinlabau-9308s-projects/~/domains/davittoria.ro |
 | 3 | Verificarea domeniului | Alin, sau Claude la „go” | Resend → domeniul → „Verify DNS Records” |
 | 4 | Cheia API (doar trimitere, doar acest domeniu) | **doar Alin** | https://resend.com/api-keys |
-| 5 | `RESEND_API_KEY` și `EMAIL_FROM` în Vercel | **doar Alin** | https://vercel.com/alinlabau-9308s-projects/anna-restaurante/settings/environment-variables |
+| 5 | `RESEND_API_KEY` și `EMAIL_FROM` (= `rezervari@mail.davittoria.ro`, D-87) în Vercel | **doar Alin** | https://vercel.com/alinlabau-9308s-projects/anna-restaurante/settings/environment-variables |
 | 6 | Republicare | Alin, sau Claude la „go” | Vercel → Deployments → Redeploy |
 | 7 | B4/C7: o cerere de probă din fiecare formular, emailul primit | Claude + Alin | https://www.davittoria.ro/contact, https://www.davittoria.ro/formular-de-reclamatie |
 | 8 | G17-4: bugetul de emailuri | Alin decide | https://resend.com/settings/usage |
