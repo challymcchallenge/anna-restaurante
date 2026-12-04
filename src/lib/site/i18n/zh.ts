@@ -77,6 +77,8 @@ export const zh: Dict = {
     visitDate: '请选择到访日期（最晚为今天）。',
     reason: '请选择投诉原因。',
     description: '请简要告诉我们发生了什么。',
+    receiptType: '小票照片必须是图片（JPG、PNG 或 HEIC）。',
+    receiptSize: '小票照片太大：最大 4 MB。',
     tooLong: (max: number) => `最多 ${max} 个字符。`,
     unavailable: '表单暂时无法使用。',
     failed: '申请未能发送。请重试或致电我们。',

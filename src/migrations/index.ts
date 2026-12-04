@@ -16,6 +16,7 @@ import * as migration_20261125_075251_d69_pdf_vinuri from './20261125_075251_d69
 import * as migration_20261125_083644_d71_slideshow_clip_acasa from './20261125_083644_d71_slideshow_clip_acasa';
 import * as migration_20261125_133048_f5_seo_settings from './20261125_133048_f5_seo_settings';
 import * as migration_20261125_134155_f5_requests_retention from './20261125_134155_f5_requests_retention';
+import * as migration_20261204_135451_f5_s2_bon from './20261204_135451_f5_s2_bon';
 
 export const migrations = [
   {
@@ -106,6 +107,11 @@ export const migrations = [
   {
     up: migration_20261125_134155_f5_requests_retention.up,
     down: migration_20261125_134155_f5_requests_retention.down,
-    name: '20261125_134155_f5_requests_retention'
+    name: '20261125_134155_f5_requests_retention',
+  },
+  {
+    up: migration_20261204_135451_f5_s2_bon.up,
+    down: migration_20261204_135451_f5_s2_bon.down,
+    name: '20261204_135451_f5_s2_bon'
   },
 ];

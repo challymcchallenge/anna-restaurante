@@ -89,6 +89,8 @@ export const enClient: ClientDict = {
     description: 'What happened',
     waiter: 'Waiter (optional)',
     waiterHint: 'The name on the receipt, if you know it',
+    receipt: 'Photo of the receipt (optional)',
+    receiptHint: 'One image (JPG, PNG, HEIC), up to 4 MB. It goes only to the manager, by email; we do not keep it on the site.',
     complaintTitle: 'Complaints',
     complaintIntro:
       'We’re sorry something wasn’t as it should have been. Tell us what happened: the restaurant manager will reply.',

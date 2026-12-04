@@ -80,6 +80,8 @@ export const sv: Dict = {
     visitDate: 'Välj datum för besöket, senast i dag.',
     reason: 'Välj anledning till klagomålet.',
     description: 'Berätta kort vad som hände.',
+    receiptType: 'Fotot av kvittot måste vara en bild (JPG, PNG eller HEIC).',
+    receiptSize: 'Fotot av kvittot är för stort: högst 4 MB.',
     tooLong: (max: number) => `Högst ${max} tecken.`,
     unavailable: 'Formuläret är inte tillgängligt just nu.',
     failed: 'Förfrågan kunde inte skickas. Försök igen eller ring oss.',

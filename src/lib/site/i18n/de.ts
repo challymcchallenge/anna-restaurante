@@ -84,6 +84,8 @@ export const de: Dict = {
     visitDate: 'Wählen Sie das Datum Ihres Besuchs, spätestens heute.',
     reason: 'Wählen Sie den Grund Ihrer Beschwerde.',
     description: 'Beschreiben Sie kurz, was passiert ist.',
+    receiptType: 'Das Foto des Kassenbons muss ein Bild sein (JPG, PNG oder HEIC).',
+    receiptSize: 'Das Foto des Kassenbons ist zu groß: höchstens 4 MB.',
     tooLong: (max: number) => `Höchstens ${max} Zeichen.`,
     unavailable: 'Das Formular ist derzeit nicht verfügbar.',
     failed: 'Die Anfrage konnte nicht gesendet werden. Versuchen Sie es erneut oder rufen Sie uns an.',

@@ -84,6 +84,8 @@ export const it: Dict = {
     visitDate: 'Scegli la data della visita, al più tardi oggi.',
     reason: 'Scegli il motivo della segnalazione.',
     description: 'Raccontaci in breve cosa è successo.',
+    receiptType: 'La foto dello scontrino deve essere un’immagine (JPG, PNG o HEIC).',
+    receiptSize: 'La foto dello scontrino è troppo grande: massimo 4 MB.',
     tooLong: (max: number) => `Al massimo ${max} caratteri.`,
     unavailable: 'Il modulo non è disponibile al momento.',
     failed: 'Non è stato possibile inviare la richiesta. Riprova o chiamaci.',

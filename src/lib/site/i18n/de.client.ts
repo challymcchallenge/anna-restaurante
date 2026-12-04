@@ -91,6 +91,8 @@ export const deClient: ClientDict = {
     description: 'Was ist passiert',
     waiter: 'Bedienung (optional)',
     waiterHint: 'Der Name auf dem Kassenbon, falls Sie ihn kennen',
+    receipt: 'Foto des Kassenbons (optional)',
+    receiptHint: 'Ein Bild (JPG, PNG, HEIC), höchstens 4 MB. Es geht nur per E-Mail an die Leitung; wir speichern es nicht auf der Website.',
     complaintTitle: 'Beschwerden',
     complaintIntro:
       'Es tut uns leid, dass etwas nicht so war, wie es sein sollte. Erzählen Sie uns, was passiert ist: Die Restaurantleitung antwortet Ihnen.',

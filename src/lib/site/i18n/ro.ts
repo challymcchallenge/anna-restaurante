@@ -95,6 +95,8 @@ export const ro = {
     visitDate: 'Alege data vizitei, cel târziu azi.',
     reason: 'Alege motivul sesizării.',
     description: 'Spune-ne pe scurt ce s-a întâmplat.',
+    receiptType: 'Fotografia bonului trebuie să fie o imagine (JPG, PNG sau HEIC).',
+    receiptSize: 'Fotografia bonului e prea mare: cel mult 4 MB.',
     tooLong: (max: number) => `Cel mult ${max} de caractere.`,
     unavailable: 'Formularul nu e disponibil acum.',
     failed: 'Cererea nu s-a putut trimite. Încearcă din nou sau sună-ne.',

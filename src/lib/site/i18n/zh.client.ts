@@ -85,6 +85,8 @@ export const zhClient: ClientDict = {
     description: '发生了什么',
     waiter: '服务员（可选）',
     waiterHint: '小票上的姓名（如果您知道）',
+    receipt: '小票照片（可选）',
+    receiptHint: '一张图片（JPG、PNG、HEIC），最大 4 MB。仅通过电子邮件发送给经理，不会保存在网站上。',
     complaintTitle: '投诉',
     complaintIntro: '很抱歉，有些地方没有做到位。请告诉我们发生了什么：餐厅经理会回复您。',
     complaintSubmit: '提交投诉',

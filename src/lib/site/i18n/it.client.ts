@@ -89,6 +89,8 @@ export const itClient: ClientDict = {
     description: 'Cosa è successo',
     waiter: 'Cameriere (facoltativo)',
     waiterHint: 'Il nome sullo scontrino, se lo conosci',
+    receipt: 'Foto dello scontrino (facoltativa)',
+    receiptHint: 'Un’immagine (JPG, PNG, HEIC), massimo 4 MB. Arriva solo al direttore, via email; non la conserviamo sul sito.',
     complaintTitle: 'Segnalazioni',
     complaintIntro:
       'Ci dispiace che qualcosa non sia andato come doveva. Raccontaci cosa è successo: ti risponde il manager del ristorante.',

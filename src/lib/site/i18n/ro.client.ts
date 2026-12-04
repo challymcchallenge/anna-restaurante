@@ -94,6 +94,8 @@ export const roClient = {
     description: 'Ce s-a întâmplat',
     waiter: 'Ospătarul (opțional)',
     waiterHint: 'Numele de pe bon, dacă îl știi',
+    receipt: 'Fotografia bonului (opțional)',
+    receiptHint: 'O imagine (JPG, PNG, HEIC), cel mult 4 MB. Ajunge doar la manager, pe email; nu o păstrăm pe site.',
     complaintTitle: 'Sesizări',
     complaintIntro:
       'Ne pare rău că ceva nu a fost cum trebuia. Spune-ne ce s-a întâmplat: răspunde managerul restaurantului.',

@@ -1105,6 +1105,8 @@ html:has(.lightbox[open]) { overflow: hidden; }
   background: color-mix(in srgb, var(--c-bg), #ffffff 55%); color: var(--c-text); font: 400 16px/1.4 var(--font-text);
 }
 .cf textarea { min-height: 120px; resize: vertical; }
+.cf-file { width: 100%; min-height: 48px; padding: 10px 14px; border: 1px dashed var(--line-paper-strong); border-radius: var(--radius-box); background: color-mix(in srgb, var(--c-bg), #ffffff 55%); color: var(--c-text); font: 400 15px/1.4 var(--font-text); }
+.cf-file::file-selector-button { margin-right: var(--s3); padding: 6px 12px; border: 1px solid var(--line-paper-strong); border-radius: 999px; background: var(--c-bg); color: var(--c-text); font: 600 14px/1.2 var(--font-text); cursor: pointer; }
 .cf :is(input, select, textarea):focus-visible { outline: 2px solid var(--c-accent-2); outline-offset: 2px; border-color: var(--c-accent-2); }
 .cf-hint { font-size: 14px; color: var(--c-text-2); }
 .cf-note { font-size: 15px; line-height: 1.5; color: var(--c-text-2); }

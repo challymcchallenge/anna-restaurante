@@ -1153,6 +1153,10 @@ export interface Submission {
   consentAt?: string | null;
   emailSent?: boolean | null;
   emailError?: string | null;
+  /**
+   * Atașată emailului către destinatarii sesizării; nu se păstrează pe server (G6-3).
+   */
+  attachmentName?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -2306,6 +2310,7 @@ export interface SubmissionsSelect<T extends boolean = true> {
   consentAt?: T;
   emailSent?: T;
   emailError?: T;
+  attachmentName?: T;
   updatedAt?: T;
   createdAt?: T;
 }

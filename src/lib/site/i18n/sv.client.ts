@@ -89,6 +89,8 @@ export const svClient: ClientDict = {
     description: 'Vad hände',
     waiter: 'Servitör (valfritt)',
     waiterHint: 'Namnet på kvittot, om du vet det',
+    receipt: 'Foto av kvittot (valfritt)',
+    receiptHint: 'En bild (JPG, PNG, HEIC), högst 4 MB. Den går bara till restaurangchefen via e-post; vi sparar den inte på webbplatsen.',
     complaintTitle: 'Klagomål',
     complaintIntro: 'Vi beklagar att något inte blev som det skulle. Berätta vad som hände: restaurangchefen svarar dig.',
     complaintSubmit: 'Skicka klagomålet',

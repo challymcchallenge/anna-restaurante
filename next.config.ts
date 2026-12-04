@@ -9,6 +9,9 @@ const dirname = path.dirname(__filename)
 const NOINDEX = { key: 'X-Robots-Tag', value: 'noindex, nofollow' }
 
 const nextConfig: NextConfig = {
+  // F5, sesiunea 2 (G6-3): fotografia bonului vine prin acțiunea de server; implicit Next acceptă 1 MB.
+  // Vercel oprește oricum corpurile peste 4,5 MB, de aici limita de 4 MB verificată pe server.
+  experimental: { serverActions: { bodySizeLimit: '5mb' } },
   images: {
     localPatterns: [
       {
