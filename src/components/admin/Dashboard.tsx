@@ -55,6 +55,10 @@ const dateFormat = new Intl.DateTimeFormat('ro-RO', {
 export async function Dashboard({ payload, user }: Props) {
   if (!user) return null
   const admin = isAdmin(user as { role?: 'administrator' | 'editor' })
+  // Editorul fără niciun restaurant atribuit: pluginul multi-tenant îi refuză orice colecție cu
+  // restaurant (403). Tabloul de bord îi spune ce lipsește în loc să cadă (incident producție, 04.12.2026).
+  const assignedTenants = (user as { tenants?: unknown[] | null }).tenants?.length ?? 0
+  const noTenant = !admin && assignedTenants === 0
   const tenantCookie = (await cookies()).get('payload-tenant')?.value
   const tenantId = tenantCookie ? Number(tenantCookie) || tenantCookie : undefined
   const byTenant = (where: Where): Where =>
@@ -64,16 +68,20 @@ export async function Dashboard({ payload, user }: Props) {
     ? await payload.findByID({ collection: 'tenants', id: tenantId, depth: 0, user, overrideAccess: false }).catch(() => null)
     : null
 
+  /** O interogare refuzată (403) sau eșuată nu trebuie să dărâme tot tabloul de bord: contorul arată 0. */
+  const safeCount = (args: Parameters<Payload['count']>[0]): Promise<number> =>
+    noTenant ? Promise.resolve(0) : payload.count(args).then((r) => r.totalDocs).catch(() => 0)
+
   const rows = await Promise.all(
-    PLACEHOLDER_COLLECTIONS.filter((c) => admin || !c.adminOnly).map(async (c) => {
-      const { totalDocs } = await payload.count({
+    PLACEHOLDER_COLLECTIONS.filter((c) => admin || !c.adminOnly).map(async (c) => ({
+      ...c,
+      count: await safeCount({
         collection: c.slug,
         where: byTenant({ placeholder: { equals: true } }),
         user,
         overrideAccess: false,
-      })
-      return { ...c, count: totalDocs }
-    }),
+      }),
+    })),
   )
 
   const home = await payload
@@ -84,23 +92,29 @@ export async function Dashboard({ payload, user }: Props) {
 
   const total = rows.reduce((sum, r) => sum + r.count, 0) + homePlaceholders.length
 
-  const upcoming = await payload.find({
-    collection: 'events',
-    where: byTenant({ and: [{ startsAt: { greater_than: new Date().toISOString() } }, { active: { equals: true } }] }),
-    sort: 'startsAt',
-    limit: 5,
-    depth: 0,
-    user,
-    overrideAccess: false,
-  })
+  const upcoming = noTenant
+    ? { docs: [] }
+    : await payload
+        .find({
+          collection: 'events',
+          where: byTenant({ and: [{ startsAt: { greater_than: new Date().toISOString() } }, { active: { equals: true } }] }),
+          sort: 'startsAt',
+          limit: 5,
+          depth: 0,
+          user,
+          overrideAccess: false,
+        })
+        .catch(() => ({ docs: [] }))
 
   // Cereri noi: Administratorul le vede pe toate, Editorul doar cursurile de pizza și întrebările (D-37).
-  const newRequests = await payload.count({
-    collection: 'submissions',
-    where: byTenant({ status: { equals: 'new' } }),
-    user,
-    overrideAccess: false,
-  })
+  const newRequests = {
+    totalDocs: await safeCount({
+      collection: 'submissions',
+      where: byTenant({ status: { equals: 'new' } }),
+      user,
+      overrideAccess: false,
+    }),
+  }
 
   const missing: string[] = []
   if (admin && !tenantId) {
@@ -128,6 +142,16 @@ export async function Dashboard({ payload, user }: Props) {
       <h2 className="anna-dashboard__title">
         Tablou de bord{tenant ? ` · ${(tenant as { name?: string }).name}` : admin ? ' · toate restaurantele' : ''}
       </h2>
+
+      {noTenant && (
+        <section className="anna-dashboard__card anna-dashboard__card--warn" data-testid="no-tenant">
+          <h3>Niciun restaurant atribuit</h3>
+          <p>
+            Contul dumneavoastră nu este legat încă de un restaurant, așa că panoul nu poate afișa conținut. Cereți
+            unui administrator să vă adauge: Utilizatori → numele dumneavoastră → „Restaurante” → Salvează.
+          </p>
+        </section>
+      )}
 
       <section className={`anna-dashboard__card${total > 0 ? ' anna-dashboard__card--warn' : ' anna-dashboard__card--ok'}`}>
         <h3>
