@@ -162,3 +162,9 @@ Niciuna nu blochează faza 0. Coloana „Până la” arată faza înaintea căr
 | # | Întrebare | Când trebuie | Cine răspunde |
 |---|---|---|---|
 | ~~G15-1~~ | ~~Paginile Cookies și Confidențialitate cu textele Riviera Events~~ — **rezolvat: D-80** (înlocuite cu varianta pentru Trattoria, „Provizoriu” până completează juristul) | — | — |
+
+## Întrebări noi după D-83 (04.12.2026)
+
+| # | Întrebare | Când trebuie | Cine răspunde |
+|---|---|---|---|
+| G16-1 | **Adresa canonică a domeniului:** în Vercel ai pus `davittoria.ro` → `www.davittoria.ro` (308), iar checklist-ul (C1) spunea invers. Propunere: rămâne `www.davittoria.ro`, pentru că site-ul vechi era pe `www` (D-79) și Google păstrează istoricul; atunci sitemap-ul pentru Search Console (C8) e `https://www.davittoria.ro/sitemap.xml`. Site-ul merge oricum pe amândouă (D-83). Confirmi? | înainte de mutarea DNS | Alin |

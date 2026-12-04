@@ -28,8 +28,8 @@
 
 | # | Ce | Cine |
 |---|---|---|
-| C1 | Domeniul `davittoria.ro` (și `www`) adăugat în proiectul Vercel; DNS mutat de pe vechiul hosting; `www` → `davittoria.ro` | Alin + Claude |
-| C2 | Panou → Restaurante → Trattoria → „Adrese pe care se servește site-ul”: `davittoria.ro`, `www.davittoria.ro` | Claude |
+| C1 | Domeniul `davittoria.ro` (și `www`) adăugat în proiectul Vercel; DNS mutat de pe vechiul hosting; `www` → `davittoria.ro`. **04.12.2026:** domeniile sunt în Vercel (Alin), cu `davittoria.ro` → 308 → `www.davittoria.ro` (direcția inversă, de confirmat: G16-1); DNS-ul încă nu e mutat (Vercel: „misconfigured”) | Alin + Claude |
+| C2 | Panou → Restaurante → Trattoria → „Adrese pe care se servește site-ul”: `davittoria.ro`, `www.davittoria.ro`. **Gata (D-83, 04.12.2026)**, plus `*.vercel.app` pentru adresele Vercel ale proiectului | Claude |
 | C3 | **`ALLOW_INDEXING=true`** în Vercel (Production), apoi republicare. Verificat: fără `noindex` pe domeniu, `robots.txt` cu `Allow` și `Sitemap`, adresa `*.vercel.app` rămâne neindexată | Alin + Claude |
 | C4 | **Redirecționările** de pe adresele vechi, probate pe domeniu (16 adrese, `docs/f5/2026_11_25_Trattoria_Adrese_vechi.md`) | Claude |
 | C5 | **ialoc pe domeniul final:** fereastra, rezervarea cu data serii; domeniul permis în configurarea widgetului (https://v2.ialoc.ro/widget-setup/4385), dacă ialoc o cere | Claude + Alin |
